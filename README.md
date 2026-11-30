@@ -1,8 +1,9 @@
 # Nurdaulet Sadvakas — CV
 
-**System Administrator · AI / Backend Developer** — Astana, Kazakhstan
+**System Administrator · Backend & AI Developer · Product Tech Lead** — Astana, Kazakhstan
 
-> I keep infrastructure running — and build the AI assistants that run on top of it.
+> I keep infrastructure running, build the AI assistants that run on top of it — and
+> own one product technically end to end.
 
 ### 🔗 Live CV (bilingual EN / RU, switchable)
 
@@ -19,30 +20,35 @@ The page is a single self-contained `index.html` — no build step, no dependenc
 System administrator with current, hands-on responsibility for Windows and Linux
 infrastructure, Active Directory and Group Policy, network equipment, and the Bitrix24
 CRM / internal business systems a sales team runs on — backed by a formal foundation in
-cybersecurity and backend development. In parallel I ship production AI assistants:
-Retrieval-Augmented Generation over PostgreSQL / pgvector, the Claude API, and Telegram
-bots on aiogram.
+cybersecurity and backend development. In parallel I ship production AI assistants
+(retrieval-augmented generation over a Markdown knowledge base, Voyage AI embeddings,
+the Claude API, Telegram bots on aiogram) and lead AIPATER technically: an outsourced MVP
+I audited and now release, with v2 being built on Go, Flutter and PostgreSQL.
 
-**Two tracks, run together:**
+**Three tracks, run together:**
 
-| Systems & infrastructure | Applied AI & backend |
-|---|---|
-| Windows Server / Linux administration | RAG pipelines: chunking, embeddings, pgvector |
-| Active Directory, Group Policy (GPO) | Claude API answer synthesis & prompting |
-| Network equipment, TCP/IP, monitoring | Telegram bots on aiogram 3, FastAPI services |
-| Backup & recovery verification | PostgreSQL, Alembic, Docker Compose delivery |
-| Bitrix24 CRM & internal business systems | |
+| Systems & infrastructure | Applied AI & backend | Product & delivery |
+|---|---|---|
+| Windows Server / Linux administration | RAG: chunking, embeddings, similarity search | Technical ownership of AIPATER |
+| Active Directory, Group Policy (GPO) | Claude API synthesis, prompting, cost budgets | Releases to App Store / TestFlight, Google Play |
+| Network equipment, TCP/IP, monitoring | Telegram bots on aiogram 3, FastAPI services | Requirements, specs, vendor acceptance |
+| Backup & recovery verification | Go services, PostgreSQL schema design, Docker | ADRs and technical documentation |
+| Bitrix24 CRM & internal business systems | | |
 
 ## Experience
 
-- **Melody House LLP** — System Administrator · *Jul 2026 – present*
-  Server infrastructure (Windows Server / Linux), Active Directory & GPO, network equipment
-  and TCP/IP, backup & recovery, user support and technical documentation.
-- **BIart (BI Education)** — Internal Systems & Automation · *2026 – ongoing*
-  Bitrix24 CRM configuration (deal cards, pipeline stages, deal-flow rules); support of the
-  internal sales-accounting system («Учётка»); designing and building the school's WordPress
-  site; built and run the BIart Support Bot; documented the company's sales & operations
-  processes end to end.
+- **AIPATER** — Technical Lead / Product Owner · *Nov 2026 – present*
+  Property buy-out and installment service (mobile app, staff CRM, one API). Audited the
+  outsourced MVP into a prioritized list of release blockers; run Railway deployment and the
+  store release paths; designing and building v2 — Go API over PostgreSQL, Flutter client,
+  Next.js CRM — with scoring and finance ported under a parity rule against fixtures taken
+  off the live MVP (141 scoring / 257 finance cases).
+- **Melody House LLP (BIART)** — System Administrator · Internal Systems & Automation · *Jul 2026 – present*
+  Windows Server / Linux infrastructure, Active Directory & GPO, network equipment, backup
+  and recovery verification. Bitrix24 CRM administration; customer-side lead on «Учётка»,
+  the school's accounting system built by an external vendor (requirements, the 29-page
+  specification, acceptance). Built and run the BIart Support Bot; building the school's
+  WordPress site; documented the sales and operations processes end to end.
 - **BI Education** — Full-stack Developer, Internship (AITANYM project) · *Mar – Aug 2026*
   Frontend & backend for an educational video platform; Python / Manim video pipeline; QA;
   outreach to partner schools. *Strong written reference available.*
@@ -52,19 +58,45 @@ bots on aiogram.
 
 ## Selected projects
 
+### AIPATER — property buy-out and installment service
+`Go` · `Flutter` · `PostgreSQL` · `Node.js` · `React` · `MongoDB` · `Railway` · `Docker`
+Client app, staff CRM and a single API. Deterministic borrower scoring (six weighted factors
+→ 0–100 score, A–E class, stop-flags, comfortable / maximum payment) — deliberately not an LLM.
+v2 API in Go over a normalized PostgreSQL schema, ported against MVP fixtures so no migrated
+client's score can move by a point. AES-256-GCM document encryption, scrypt passwords,
+session tokens stored only as hashes. *(Private — commercial product.)*
+
 ### BIart Support Bot — internal employee-support assistant on Telegram
 Answers staff questions about Bitrix24 and the internal accounting system from a knowledge
 base, and hands off to a live operator when it can't. *(Private repository — internal tool.)*
-`Python` · `aiogram 3` · `PostgreSQL / pgvector` · `Claude API` · `Alembic` · `Docker` · `pytest`
-- RAG over a Markdown knowledge base: chunking, embeddings, pgvector similarity search
-- Answer synthesis with the Claude API; graded modes (relay-only → quote → full AI answers)
-- Role model (employee / operator / admin), operator case workflow, admin statistics
-- Menu generated from knowledge-base front-matter; Docker Compose deployment
+`Python` · `aiogram 3` · `SQLite` · `Voyage AI embeddings` · `Claude API` · `numpy` · `pytest`
+- RAG over a Markdown knowledge base: chunking, embeddings, cosine similarity in numpy —
+  one SQLite file, no Postgres, no vector database, nothing to operate
+- Graded modes: relay-only → quote mode → full Claude answers
+- Access by approval, roles (employee / operator / admin), operator case workflow
+- Daily token and call budgets with graceful degradation; runs unattended under systemd
 
-### AITANYM — educational video pipeline (BI Education)
-`Python` · `Manim` · `REST APIs` · `SQL`
-Python / Manim scripts rendering lesson videos for Kazakhstani schools; a streamlined
-production workflow adopted across the team; QA of the delivery website.
+### Sift — self-hosted log triage
+**Code: [github.com/Kavdas/sift](https://github.com/Kavdas/sift)**
+`Python` · `FastAPI` · `SQLAlchemy (async)` · `SQLite` · `Claude API` · `pytest` · `CI/CD`
+Mines templates out of raw logs (online Drain algorithm), catches what's statistically
+unusual with four independent detectors, correlates findings into incidents, and writes the
+on-call brief — via 16 heuristic playbooks or an LLM, with log content always treated as
+untrusted input. Desktop mode with a tray icon; 267 tests, ruff + mypy clean, CI on GitHub
+Actions. Also watches this portfolio's own production service, the BIart Support Bot.
+
+### svidanie-astana — booking site for date nights
+**Code: [github.com/Kavdas/svidanie-astana](https://github.com/Kavdas/svidanie-astana)**
+`NestJS` · `TypeScript` · `Supabase (PostgreSQL)` · `Vercel` · `Railway`
+Real-time slot availability accounting for package duration and room reset, 50% prepayment
+via Kaspi, a two-role admin panel with a manager workspace for phone bookings, permissions
+enforced in the database with Row Level Security, Telegram notifications.
+
+### Second Brain — Telegram bot over an Obsidian vault
+`Python (stdlib)` · `Telegram Bot API` · `faster-whisper` · `Google Calendar API` · `systemd`
+Files links, thoughts, photos and voice notes into the right folder of a Markdown knowledge
+base — sources, concepts, entities, project journals, dated tasks. Voice transcribed locally,
+nothing leaves the machine. Editing the Telegram message edits what the bot already wrote.
 
 ### Softly — personal finance tracker *(technical showcase)*
 `Go` · `PostgreSQL` · `PWA` · `Docker` · `IMAP`
@@ -80,15 +112,10 @@ native blocks only, self-hosted brand fonts, hand-built photo carousel, a custom
 integration (Yandex Maps), and a review wall sourced from the school's real listings (2GIS).
 Security hardening (CSP, locked headers, XML-RPC disabled) and SEO (JSON-LD, Open Graph, hreflang).
 
-### Sift — self-hosted log triage
-**Code: [github.com/Kavdas/sift](https://github.com/Kavdas/sift)**
-`Python` · `FastAPI` · `SQLAlchemy (async)` · `SQLite` · `Claude API` · `pytest` · `CI/CD`
-A portfolio project built to show systems administration and applied AI as one artifact:
-mines templates out of raw logs (online Drain algorithm), catches what's statistically
-unusual with four independent detectors, correlates findings into incidents, and writes the
-on-call brief — via 16 heuristic playbooks or an LLM, with log content always treated as
-untrusted input. Desktop mode with a tray icon; 267 tests, ruff + mypy clean, CI on GitHub
-Actions. Now also watches this portfolio's own production service, the BIart Support Bot.
+### AITANYM — educational video pipeline (BI Education)
+`Python` · `Manim` · `REST APIs` · `SQL`
+Python / Manim scripts rendering lesson videos for Kazakhstani schools; a streamlined
+production workflow adopted across the team; QA of the delivery website.
 
 ### QCSF — official website
 `WordPress` · `PHP` · `HTML` · `CSS` · `JavaScript`
@@ -99,10 +126,12 @@ theme templates, custom CSS / JS, PHP, responsiveness, redesign.
 
 `Windows Server` `Active Directory` `Group Policy` `Linux` `TCP/IP` `Networking`
 `Backup & recovery` `Monitoring & logging` · `Bitrix24` `CRM administration`
-`Process documentation` · `Python` `FastAPI` `Flask` `REST API` `RAG` `pgvector`
-`Claude API` `aiogram 3` `Go (basics)` · `PostgreSQL` `SQLite` `SQLAlchemy (async)` `Alembic` ·
-`HTML` `CSS` `JavaScript` `WordPress` `PHP` `PWA` · `Docker` `Docker Compose` `Git`
-`pytest` `CI/CD (GitHub Actions)` · `Network security` `Malware analysis` `Threat detection`
+`Requirements & specifications` `Vendor management & acceptance` `Process documentation` ·
+`Python` `Go` `FastAPI` `Flask` `REST API` `RAG` `Embeddings (Voyage AI)` `Claude API`
+`aiogram 3` `Node.js` `NestJS` · `PostgreSQL` `SQLite` `MongoDB` `SQLAlchemy (async)`
+`Alembic` `Row Level Security` · `HTML` `CSS` `JavaScript` `TypeScript` `Flutter (Dart)`
+`WordPress` `PHP` `PWA` · `Docker` `Docker Compose` `Git` `systemd` `Railway` `pytest`
+`CI/CD (GitHub Actions)` · `Network security` `Malware analysis` `Threat detection`
 `Secure programming`
 
 **Education:** B.Sc. Cybersecurity — Astana IT University (2022–2025)
