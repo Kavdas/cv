@@ -115,12 +115,14 @@ Free-text notification parser (RU / KZ / translit / EN), statement import (CSV /
 with deduplication, a rules engine with 20+ categories, month-end forecasting, offline PWA.
 
 ### BIart — school website
-**Live demo: [kavdas.github.io/biart-demo](https://kavdas.github.io/biart-demo/)**
-`WordPress` · `PHP` · `JavaScript` · `Docker (wp-env)`
-Custom WordPress block theme built from the school's brand book, in two languages (RU / KZ) —
-native blocks only, self-hosted brand fonts, hand-built photo carousel, a custom oEmbed
-integration (Yandex Maps), and a review wall sourced from the school's real listings (2GIS).
-Security hardening (CSP, locked headers, XML-RPC disabled) and SEO (JSON-LD, Open Graph, hreflang).
+**Live demo: [kavdas.github.io/biart-mono](https://kavdas.github.io/biart-mono/)** · [Kazakh](https://kavdas.github.io/biart-mono/kz/)
+`WordPress` · `PHP` · `JavaScript` · `Python` · `Docker (wp-env)`
+Custom WordPress block theme built from the school's brand book in two languages (RU / KZ),
+native blocks only — the school edits every text, price and photo in the admin itself. Direction
+tabs read from the real schedule; a second page rents out the 636 m² Music Hall with a video
+background and a 26-photo gallery; a Python pipeline rebuilds every photo into WebP 480–2000 px
+with `sizes` matched to the CSS crop. Security hardening (CSP, locked headers, XML-RPC disabled)
+and SEO (JSON-LD, Open Graph, hreflang).
 
 ### AITANYM — educational video pipeline (BI Education)
 `Python` · `Manim` · `REST APIs` · `SQL`

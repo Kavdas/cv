@@ -131,7 +131,7 @@
     display: grid;
     align-content: safe center;
     overflow-y: auto;
-    padding: 2.4rem clamp(1.1rem, 3.4vw, 3.2rem);
+    padding: 1.9rem clamp(1.1rem, 3.4vw, 3.2rem);
     border-bottom: 1px solid var(--line-soft);
   }
   .split {
@@ -147,18 +147,18 @@
     margin: 0 0 1.1rem;
   }
   h2 {
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 0.6rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+    line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 0.5rem;
   }
   h3 { font-size: 1rem; font-weight: 600; margin: 0 0 0.3rem; letter-spacing: -0.01em; }
-  p { margin: 0 0 0.9rem; max-width: 62ch; color: var(--ink-soft); }
-  .lede { font-size: clamp(1rem, 1.5vw, 1.18rem); color: var(--ink-soft); }
+  p { margin: 0 0 0.75rem; max-width: 62ch; color: var(--ink-soft); }
+  .lede { font-size: clamp(0.95rem, 1.2vw, 1.06rem); color: var(--ink-soft); }
   .muted { color: var(--steel); }
   .small { font-size: 0.86rem; }
 
   .kicker {
     font-family: var(--mono); font-size: 0.75rem; color: var(--signal);
-    margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
   }
   .state {
     display: inline-flex; align-items: center; gap: 0.42rem;
@@ -167,16 +167,30 @@
   }
   .state b { font-weight: 500; color: var(--ink-soft); }
 
-  .facts { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.75rem; max-width: 56ch; }
-  .facts li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: baseline; font-size: 0.95rem; color: var(--ink-soft); }
+  .facts { list-style: none; margin: 0.85rem 0 0; padding: 0; display: grid; gap: 0.55rem; max-width: 56ch; }
+  .facts li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: baseline; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
   .facts b { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--signal); white-space: nowrap; }
 
-  .stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.2rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
   .stack span {
     font-family: var(--mono); font-size: 0.73rem; color: var(--steel);
     border: 1px solid var(--line); border-radius: 5px; padding: 0.12rem 0.42rem;
   }
-  .links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+  .part {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.7rem;
+    margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--line);
+    max-width: 56ch; font-size: 0.88rem; line-height: 1.45; color: var(--ink);
+  }
+  .part b { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--live); white-space: nowrap; }
+
+  .work { display: grid; gap: 0.9rem; margin-top: 0.4rem; }
+  .work article { display: grid; grid-template-columns: 148px 1fr; gap: 0.9rem; align-items: baseline; }
+  .work .when { font-family: var(--mono); font-size: 0.78rem; color: var(--steel); }
+  .work h3 { margin-bottom: 0.1rem; }
+  .work .role { font-size: 0.86rem; color: var(--signal); margin-bottom: 0.25rem; }
+  .work p { font-size: 0.9rem; margin: 0; max-width: 70ch; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.85rem; }
   .links a { font-size: 0.9rem; color: var(--signal); text-underline-offset: 3px; }
 
   /* ---------------- evidence panel ---------------- */
@@ -310,6 +324,9 @@
   .contact a { font-size: 1rem; color: var(--signal); text-underline-offset: 3px; }
 
   /* ---------------- responsive ---------------- */
+  @media (max-width: 760px) {
+    .work article { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  }
   @media (max-width: 900px) {
     :root { --rail: 0px; --strip: 30px; }
     body { overflow: auto; }
@@ -362,7 +379,8 @@
   <a href="#biart" data-nav="biart"><span class="dot dot--hold"></span><span data-t="nav.biart">BIART site</span><small>07</small></a>
   <a href="#brain" data-nav="brain"><span class="dot dot--live"></span><span data-t="nav.brain">Second Brain</span><small>08</small></a>
   <a href="#more" data-nav="more"><span class="dot"></span><span data-t="nav.more">Earlier work</span><small>09</small></a>
-  <a href="#contact" data-nav="contact"><span class="dot"></span><span data-t="nav.contact">Contact</span><small>10</small></a>
+  <a href="#work" data-nav="work"><span class="dot"></span><span data-t="nav.work">Where I worked</span><small>10</small></a>
+  <a href="#contact" data-nav="contact"><span class="dot"></span><span data-t="nav.contact">Contact</span><small>11</small></a>
 </nav>
 
 <main class="deck" id="deck" tabindex="-1">
@@ -407,7 +425,7 @@
             <tr><td class="nm">Sift</td><td class="st st--live" data-t="board.live">running</td><td class="wh">2026-08</td><td class="de" data-t="board.r3d">Watches the bot and my other services, writes the incident brief</td><td class="wh">systemd</td></tr>
             <tr><td class="nm" data-t="board.r4n">CRM &amp; «Uchyotka»</td><td class="st st--live" data-t="board.live">running</td><td class="wh">2026-07</td><td class="de" data-t="board.r4d">Deals, payments, subscriptions, payroll and schedules for a school of 4 departments</td><td class="wh">Bitrix24</td></tr>
             <tr><td class="nm">svidanie-astana</td><td class="st st--live" data-t="board.live">running</td><td class="wh">2026-08</td><td class="de" data-t="board.r5d">Booking and 50% prepayment for date nights in a panoramic dome</td><td class="wh">Vercel + Railway</td></tr>
-            <tr><td class="nm" data-t="board.r6n">BIART website</td><td class="st st--hold" data-t="board.build">in build</td><td class="wh">2026-10</td><td class="de" data-t="board.r6d">Bilingual WordPress block theme built from the school's brand book</td><td class="wh">wp-env</td></tr>
+            <tr><td class="nm" data-t="board.r6n">BIART website</td><td class="st st--hold" data-t="board.build">in build</td><td class="wh">2026-10</td><td class="de" data-t="board.r6d">Bilingual WordPress block theme the school edits itself; demo published</td><td class="wh">WordPress</td></tr>
             <tr><td class="nm" data-t="board.r7n">Second Brain</td><td class="st st--live" data-t="board.live">running</td><td class="wh">2026-09</td><td class="de" data-t="board.r7d">Files whatever I send it into an Obsidian vault; runs my tasks and reminders</td><td class="wh">systemd</td></tr>
             <tr><td class="nm">Softly</td><td class="st st--live" data-t="board.personal">personal</td><td class="wh">2026-06</td><td class="de" data-t="board.r8d">Turns bank notifications and statements into categorized analytics</td><td class="wh">Docker</td></tr>
           </tbody>
@@ -428,6 +446,7 @@
           <li><b data-t="aipater.f2k">parity</b><span data-t="aipater.f2">Scoring and finance ported to Go against 141 and 257 fixtures captured off the live MVP — a migrated client's score cannot move by a point.</span></li>
           <li><b data-t="aipater.f3k">custody</b><span data-t="aipater.f3">AES-256-GCM document encryption, scrypt passwords, session tokens kept only as hashes, data residency written down for legal review.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="aipater.part">The code review and the release-blocker list, the Railway deployment and the store release path, the v2 architecture, and the Go port of the scoring and finance engines.</span></div>
         <div class="stack"><span>Go</span><span>Flutter</span><span>PostgreSQL</span><span>Node.js</span><span>React</span><span>MongoDB</span><span>Railway</span></div>
       </div>
 
@@ -486,6 +505,7 @@
           <li><b data-t="bot.f2k">access</b><span data-t="bot.f2">By approval: admins get inline buttons for a new employee. The internal knowledge base is never served to an unapproved account.</span></li>
           <li><b data-t="bot.f3k">budget</b><span data-t="bot.f3">Daily token and call limits. Over the limit it answers from quotes without calling the model and alerts admins instead of going silent.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="bot.part">All of it: the knowledge-base format, chunking and retrieval, the Claude prompts, roles and the operator workflow, the budget limits, and the deployment that keeps it up.</span></div>
         <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>Voyage AI</span><span>Claude API</span><span>numpy</span><span>pytest</span></div>
       </div>
 
@@ -569,6 +589,7 @@
           <li><b data-t="sift.f2k">detectors</b><span data-t="sift.f2">Four independent statistical detectors. Volume growth is measured against the service's own growth, so a traffic spike does not page you.</span></li>
           <li><b data-t="sift.f3k">briefs</b><span data-t="sift.f3">16 heuristic playbooks or an LLM, with log content always treated as untrusted input.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="sift.part">All of it: the template miner, the four detectors, incident correlation, the playbooks, the web and tray interfaces, 267 tests and the CI.</span></div>
         <div class="stack"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQLite</span><span>Claude API</span><span>CI</span></div>
         <div class="links"><a href="https://github.com/Kavdas/sift">github.com/Kavdas/sift</a></div>
       </div>
@@ -613,11 +634,12 @@
         <h2 data-t="crm.h2">The CRM the company actually runs on</h2>
         <p class="lede" data-t="crm.lede">I built the company's CRM in Bitrix24 from scratch and designed the accounting system around it. The least photogenic work I do, and the one with the most money passing through it.</p>
         <ul class="facts">
-          <li><b data-t="crm.f1k">weekends</b><span data-t="crm.f1">Payments are automated: a payment that lands on a Saturday is recorded by itself, so a client pays on the day that suits them instead of waiting for a manager on Monday.</span></li>
-          <li><b data-t="crm.f2k">payroll</b><span data-t="crm.f2">Teacher payroll, class schedules and the accounting flows are specified and accepted by me: group and individual hours are priced separately, and a lesson of non-standard length counts as a full hour.</span></li>
-          <li><b data-t="crm.f3k">ownership</b><span data-t="crm.f3">Subscriptions are tied to Bitrix24 deals, so each subscription carries the manager responsible for its deal — nobody has to ask whose client this is.</span></li>
+          <li><b data-t="crm.f1k">weekends</b><span data-t="crm.f1">Payments are automated: one that lands on a Saturday is recorded by itself, so a client pays on the day that suits them instead of waiting for Monday.</span></li>
+          <li><b data-t="crm.f2k">payroll</b><span data-t="crm.f2">Teacher payroll, class schedules and the accounting flows are specified and accepted by me: group and individual hours are priced separately.</span></li>
+          <li><b data-t="crm.f3k">ownership</b><span data-t="crm.f3">Subscriptions are tied to Bitrix24 deals, so each one carries the manager responsible — nobody asks whose client this is.</span></li>
           <li><b data-t="crm.f4k">contracts</b><span data-t="crm.f4">Contracts with counterparties and payment requests run through me, from draft to payment.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="crm.part">The CRM itself — pipelines, deal cards, stage rules and the payment automation — plus the specification for the accounting system, the acceptance of the vendor’s work, and the contracts and payment requests that run through it.</span></div>
         <div class="stack"><span>Bitrix24</span><span data-t="crm.s1">pipelines &amp; stage rules</span><span data-t="crm.s2">payment automation</span><span data-t="crm.s3">specification &amp; acceptance</span></div>
       </div>
 
@@ -684,6 +706,7 @@
           <li><b data-t="svid.f2k">roles</b><span data-t="svid.f2">Administrator and manager are separated by Row Level Security in Postgres, not by hidden buttons. Staff are added from the panel itself.</span></li>
           <li><b data-t="svid.f3k">payments</b><span data-t="svid.f3">50% prepayment through Kaspi with manual confirmation — Kaspi gives individuals no automatic callback, so the payments module stays an honest stub.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="svid.part">The backend on NestJS, the Supabase schema with Row Level Security, slot availability, the two-role admin panel, Telegram notifications and both deployments.</span></div>
         <div class="stack"><span>NestJS</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span><span>Railway</span></div>
         <div class="links">
           <a href="https://svidanie-site.vercel.app/">svidanie-site.vercel.app</a>
@@ -705,19 +728,35 @@
       <div>
         <div class="kicker"><span class="state"><span class="dot dot--hold"></span><b data-t="st.build">in build</b></span><span data-t="biart.since">BIART · creative school, Astana</span></div>
         <h2 data-t="biart.h2">BIART — the school's own site</h2>
-        <p class="lede" data-t="biart.lede">A custom WordPress block theme built from the school's brand book in two languages, native blocks only — no page builder, no bought template. Everything on the page is the school's: its fonts, its photography, its reviews.</p>
+        <p class="lede" data-t="biart.lede">A WordPress block theme written from the school's brand book, in Russian and Kazakh. The hard requirement was that the school edits it themselves: native blocks in the normal admin, no page builder and no bought template that turns the site into a dead picture.</p>
         <ul class="facts">
-          <li><b data-t="biart.f1k">theme</b><span data-t="biart.f1">Native blocks, self-hosted brand fonts, a hand-built photo carousel, local wp-env workflow for section-by-section review against the design.</span></li>
-          <li><b data-t="biart.f2k">content</b><span data-t="biart.f2">Russian and Kazakh with correct hreflang, a custom oEmbed integration for Yandex Maps, and a review wall sourced from the school's real 2GIS listing.</span></li>
-          <li><b data-t="biart.f3k">hardening</b><span data-t="biart.f3">CSP and locked-down headers, XML-RPC off, JSON-LD and Open Graph for search and sharing.</span></li>
+          <li><b data-t="biart.f1k">theme</b><span data-t="biart.f1">Native blocks only, so every text, price and photo is editable in the admin. Brand typography and palette, a hand-built carousel, direction tabs whose course lists come from the school's real schedule.</span></li>
+          <li><b data-t="biart.f2k">hall</b><span data-t="biart.f2">A second page rents out the 636 m² Music Hall: video background, a player with sound, and a 26-photo gallery with filters and a lightbox.</span></li>
+          <li><b data-t="biart.f3k">images</b><span data-t="biart.f3">Every photo is rebuilt from the original into WebP at 480–2000 px, with the <code>sizes</code> attribute matched to how CSS crops it, so nothing is stretched on a 2–3× screen. Forms validate, then open WhatsApp with the message already written.</span></li>
         </ul>
-        <div class="stack"><span>WordPress</span><span>PHP</span><span>JavaScript</span><span>Docker</span></div>
-        <div class="links"><a href="https://kavdas.github.io/biart-demo/">kavdas.github.io/biart-demo</a></div>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="biart.part">The whole site: the block theme, the image build pipeline, the forms, both language versions, the rent page, and the static snapshot that publishes the demo.</span></div>
+        <div class="stack"><span>WordPress</span><span>PHP</span><span>JavaScript</span><span>Python</span><span>Docker</span></div>
+        <div class="links">
+          <a href="https://kavdas.github.io/biart-mono/">kavdas.github.io/biart-mono</a>
+          <a href="https://kavdas.github.io/biart-mono/kz/" data-t="biart.kz">Kazakh version</a>
+        </div>
       </div>
       <div class="panel">
-        <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span>kavdas.github.io/biart-demo</span></div>
-          <img src="media/biart-site.webp" alt="BIART school website: hero with the building and the school's claim" loading="lazy" width="1280" height="860" />
+        <div class="tabs" role="tablist" data-tabs="biart">
+          <button class="tab" role="tab" aria-selected="true" data-view="shot" data-t="tab.home">Home</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="hall" data-t="tab.hall">Music Hall</button>
+        </div>
+        <div class="view" data-on="1" data-view="shot">
+          <div class="frame">
+            <div class="frame__bar"><i></i><i></i><i></i><span>kavdas.github.io/biart-mono</span></div>
+            <img src="media/biart-site.webp" alt="BIART home page: the school's claim set in brand type, with a brand illustration" loading="lazy" width="1280" height="800" />
+          </div>
+        </div>
+        <div class="view" data-view="hall">
+          <div class="frame">
+            <div class="frame__bar"><i></i><i></i><i></i><span>kavdas.github.io/biart-mono/arenda</span></div>
+            <img src="media/biart-hall.webp" alt="BIART Music Hall Space page: stage photography and what the hall is equipped with" loading="lazy" width="1280" height="800" />
+          </div>
         </div>
       </div>
     </div>
@@ -735,6 +774,7 @@
           <li><b data-t="brain.f2k">edits</b><span data-t="brain.f2">Edit the message in Telegram and the bot edits what it already wrote — the note, the task, the calendar event — instead of saving a second copy.</span></li>
           <li><b data-t="brain.f3k">loops</b><span data-t="brain.f3">Tasks with deadlines reach Google Calendar and a reminder; recurring lessons re-schedule themselves when a day is missed.</span></li>
         </ul>
+        <div class="part"><b data-t="part.label">my part</b><span data-t="brain.part">All of it, and I use it every day — which is why the routing rules keep getting sharper.</span></div>
         <div class="stack"><span data-t="brain.s1">Python (stdlib)</span><span>Telegram Bot API</span><span>faster-whisper</span><span>Google Calendar</span></div>
       </div>
       <div class="panel">
@@ -814,7 +854,51 @@
     </div>
   </section>
 
-  <!-- 10 ───────────────────────── contact -->
+  <!-- 10 ───────────────────────── where I worked -->
+  <section class="screen screen--wide" id="work" data-state="work">
+    <div class="split">
+      <div>
+        <h2 data-t="work.h2">Where I worked, and what I did there</h2>
+        <p data-t="work.lede">The same four places the CV document lists, in one view.</p>
+        <div class="work">
+          <article>
+            <div class="when">2026-11 — <span data-t="work.now">now</span></div>
+            <div>
+              <h3>AIPATER</h3>
+              <div class="role" data-t="work.1r">Technical lead, product owner</div>
+              <p data-t="work.1">Took over an MVP written by an outside developer: audited it, run its deployment and store releases, and design and build v2 — a Go API over PostgreSQL with a Flutter client. Decisions are written down as ADRs, because this product outlives any one conversation.</p>
+            </div>
+          </article>
+          <article>
+            <div class="when">2026-07 — <span data-t="work.now">now</span></div>
+            <div>
+              <h3>Melody House (BIART)</h3>
+              <div class="role" data-t="work.2r">System administrator, internal systems</div>
+              <p data-t="work.2">Windows Server and Linux, Active Directory and Group Policy, network equipment, backups and recovery checks. Built the company's Bitrix24 CRM from scratch with automated payments, run contracts and payment requests, specified the accounting system and accept the vendor's work, built the support bot and the school's website.</p>
+            </div>
+          </article>
+          <article>
+            <div class="when">2026-03 — 2026-08</div>
+            <div>
+              <h3>BI Education — AITANYM</h3>
+              <div class="role" data-t="work.3r">Full-stack developer, internship</div>
+              <p data-t="work.3">Frontend and backend of an educational video platform, Python and Manim rendering the lessons, QA of the delivery site, and a shorter production workflow the team adopted. Also presented the project to partner schools in person. A written reference followed.</p>
+            </div>
+          </article>
+          <article>
+            <div class="when">2024 · 2025</div>
+            <div>
+              <h3 data-t="work.4h">Qazaq Cyber Sport Federation</h3>
+              <div class="role" data-t="work.4r">Frontend developer, two internships</div>
+              <p data-t="work.4">Maintained and modernized the federation's WordPress site: theme templates, custom CSS and JavaScript, PHP, responsiveness and a redesign. Where the WordPress work on this page started.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ───────────────────────── contact -->
   <section class="screen" id="contact" data-state="contact">
     <div class="split">
       <div>
@@ -886,6 +970,30 @@ const T = {
     "nav.biart": "Сайт BIART",
     "nav.brain": "Второй мозг",
     "nav.more": "Раньше",
+    "nav.work": "Места работы",
+    "part.label": "моя часть",
+    "aipater.part": "Разбор кода и список блокеров релиза, деплой в Railway и путь публикации в сторы, архитектура v2 и перенос скоринга и финансов на Go.",
+    "bot.part": "Всё целиком: формат базы знаний, чанкинг и поиск, промпты Claude, роли и работа оператора, лимиты расходов и деплой, который держит бота включённым.",
+    "sift.part": "Всё целиком: майнер шаблонов, четыре детектора, корреляция инцидентов, плейбуки, веб и трей, 267 тестов и CI.",
+    "crm.part": "Сама CRM — воронки, карточки сделок, правила стадий, автоматизация оплат, — плюс ТЗ на учётную систему, приёмка работ подрядчика, договоры и заявки на оплату.",
+    "svid.part": "Бэкенд на NestJS, схема Supabase с Row Level Security, расчёт свободных слотов, админка на две роли, уведомления в Telegram и оба деплоя.",
+    "brain.part": "Всё целиком — и я пользуюсь им каждый день, поэтому правила разбора всё время становятся точнее.",
+    "biart.part": "Весь сайт: блочная тема, сборка изображений, формы, обе языковые версии, страница аренды и статичный слепок, которым публикуется демо.",
+    "biart.kz": "Казахская версия",
+    "tab.home": "Главная", "tab.hall": "Music Hall",
+
+    "work.h2": "Где работал и что там делал",
+    "work.lede": "Те же четыре места, что в резюме-документе, одним экраном.",
+    "work.now": "сейчас",
+    "work.1r": "Технический руководитель, владелец продукта",
+    "work.1": "Принял MVP, написанный внешним разработчиком: разобрал его, веду деплой и релизы в сторы, проектирую и пишу v2 — API на Go поверх PostgreSQL с клиентом на Flutter. Решения оформляю как ADR, потому что продукт живёт дольше любого разговора.",
+    "work.2r": "Системный администратор, внутренние системы",
+    "work.2": "Windows Server и Linux, Active Directory и групповые политики, сетевое оборудование, резервные копии и проверки восстановления. Построил CRM компании в Bitrix24 с нуля с автоматизацией оплат, веду договоры и заявки на оплату, написал ТЗ на учётную систему и принимаю работу подрядчика, сделал бота поддержки и сайт школы.",
+    "work.3r": "Full-stack разработчик, стажировка",
+    "work.3": "Фронтенд и бэкенд образовательной видеоплатформы, Python и Manim для рендера уроков, QA сайта доставки контента и более короткий процесс продакшена, который приняла команда. Плюс лично презентовал проект школам-партнёрам. По итогам — рекомендательное письмо.",
+    "work.4h": "Федерация киберспорта Казахстана",
+    "work.4r": "Frontend-разработчик, две стажировки",
+    "work.4": "Поддерживал и модернизировал сайт федерации на WordPress: шаблоны темы, кастомные CSS и JavaScript, PHP, адаптивность и редизайн. Отсюда началась вся WordPress-работа на этой странице.",
     "nav.contact": "Контакты",
 
     "intro.h1": "Шесть сервисов работают прямо сейчас. Все они на мне.",
@@ -908,7 +1016,7 @@ const T = {
     "board.r4d": "Сделки, оплаты, абонементы, зарплаты и расписание школы на четыре направления",
     "board.r5d": "Бронирование и предоплата 50 % для свиданий в панорамном куполе",
     "board.r6n": "Сайт BIART",
-    "board.r6d": "Двуязычная блочная тема WordPress по брендбуку школы",
+    "board.r6d": "Двуязычная блочная тема WordPress, школа правит сайт сама; демо опубликовано",
     "board.r7n": "Второй мозг",
     "board.r7d": "Раскладывает присланное по хранилищу Obsidian, ведёт мои задачи и напоминания",
     "board.r8d": "Превращает банковские уведомления и выписки в аналитику по категориям",
@@ -970,11 +1078,11 @@ const T = {
     "crm.h2": "CRM, на которой держится компания",
     "crm.lede": "Я построил CRM компании в Bitrix24 с нуля и спроектировал учётную систему вокруг неё. Самая нефотогеничная моя работа — и та, через которую проходит больше всего денег.",
     "crm.f1k": "выходные",
-    "crm.f1": "Оплаты автоматизированы: платёж, пришедший в субботу, учитывается сам, и клиент платит в удобный ему день, а не ждёт менеджера до понедельника.",
+    "crm.f1": "Оплаты автоматизированы: платёж в субботу учитывается сам, и клиент платит в удобный день, а не ждёт менеджера до понедельника.",
     "crm.f2k": "зарплаты",
-    "crm.f2": "Зарплаты педагогов, расписание занятий и бухгалтерия описаны и приняты мной: групповой и индивидуальный час идут по разным ставкам, занятие нестандартной длительности — как полный час.",
+    "crm.f2": "Зарплаты педагогов, расписание и бухгалтерия описаны и приняты мной: групповой и индивидуальный час идут по разным ставкам.",
     "crm.f3k": "ответственный",
-    "crm.f3": "Абонементы привязаны к сделкам Bitrix24, поэтому по каждому видно ответственного менеджера — не нужно спрашивать, чей это клиент.",
+    "crm.f3": "Абонементы привязаны к сделкам Bitrix24 — по каждому видно ответственного менеджера, не нужно спрашивать, чей это клиент.",
     "crm.f4k": "договоры",
     "crm.f4": "Договоры с контрагентами и заявки на оплату идут через меня — от проекта до оплаты.",
     "crm.s1": "воронки и правила стадий",
@@ -982,11 +1090,11 @@ const T = {
     "crm.s3": "ТЗ и приёмка",
     "crm.dg.title": "От сделки в Bitrix24 до зарплаты в учётной системе",
     "crm.dg.1": "Сделка в Bitrix24", "crm.dg.1s": "назначен менеджер",
-    "crm.dg.2": "Абонемент", "crm.dg.2s": "несёт того же менеджера",
-    "crm.dg.3": "Оплата", "crm.dg.3s": "любой день, и выходной",
+    "crm.dg.2": "Абонемент", "crm.dg.2s": "тот же менеджер",
+    "crm.dg.3": "Оплата", "crm.dg.3s": "любой день недели",
     "crm.dg.4": "Расписание", "crm.dg.4s": "группы и кабинеты",
     "crm.dg.5": "Посещаемость", "crm.dg.5s": "отмечает педагог",
-    "crm.dg.6": "Зарплата", "crm.dg.6s": "группа и индивидуальные",
+    "crm.dg.6": "Зарплата", "crm.dg.6s": "групп. и индив. час",
     "crm.dg.7": "Бухгалтерия", "crm.dg.7s": "ДДС, отчёты",
     "crm.dg.cap": "Учётную систему пишет подрядчик; требования, ТЗ на 29 страниц и приёмка — мои.",
 
@@ -1001,13 +1109,13 @@ const T = {
 
     "biart.since": "BIART · школа креативных индустрий, Астана",
     "biart.h2": "BIART — собственный сайт школы",
-    "biart.lede": "Авторская блочная тема WordPress по брендбуку школы на двух языках, только нативные блоки — без конструктора и без купленного шаблона. Всё на странице принадлежит школе: её шрифты, её съёмка, её отзывы.",
+    "biart.lede": "Блочная тема WordPress по брендбуку школы, на русском и казахском. Требование было одно: школа редактирует сайт сама — нативными блоками в обычной админке, без конструктора и без купленного шаблона.",
     "biart.f1k": "тема",
-    "biart.f1": "Нативные блоки, self-hosted шрифты бренда, собственная карусель фото, локальная работа в wp-env с посекционной сверкой с макетом.",
-    "biart.f2k": "контент",
-    "biart.f2": "Русский и казахский с корректным hreflang, своя интеграция oEmbed для Яндекс Карт и стена отзывов из реальной карточки школы в 2ГИС.",
-    "biart.f3k": "защита",
-    "biart.f3": "CSP и жёсткие заголовки, выключенный XML-RPC, JSON-LD и Open Graph для поиска и репостов.",
+    "biart.f1": "Только нативные блоки: любой текст, цена и фото правятся в админке. Брендовая типографика и палитра, своя карусель, вкладки направлений со списками курсов из реального расписания школы.",
+    "biart.f2k": "зал",
+    "biart.f2": "Вторая страница сдаёт в аренду Music Hall на 636 м²: видеофон, плеер со звуком и галерея из 26 фото с фильтрами и лайтбоксом.",
+    "biart.f3k": "картинки",
+    "biart.f3": "Каждое фото пересобирается из оригинала в WebP 480–2000 px, а <code>sizes</code> учитывает, как CSS его обрезает: на экранах 2–3× ничего не растягивается. Формы проверяют поля и открывают WhatsApp с готовым сообщением.",
 
     "brain.since": "работает на моей машине каждый день",
     "brain.h2": "Второй мозг",
@@ -1069,6 +1177,7 @@ const STRIP = {
     biart:   'biart site · wordpress block theme · ru/kz',
     brain:   'second-brain · python stdlib · whisper local',
     more:    'archive · softly, aitanym, qcsf',
+    work:    'employment · 4 places · 2024 → now',
     contact: 'astana · open to work · reply within a day'
   },
   ru: {
@@ -1082,6 +1191,7 @@ const STRIP = {
     biart:   'сайт biart · блочная тема wordpress · ru/kz',
     brain:   'второй мозг · python stdlib · whisper локально',
     more:    'архив · softly, aitanym, qcsf',
+    work:    'работа · 4 места · 2024 → сейчас',
     contact: 'астана · открыт к работе · отвечаю в течение дня'
   }
 };
