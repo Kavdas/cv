@@ -243,6 +243,49 @@
   .iconbtn:hover { color: var(--ink); }
 
   /* ---------- rail nav ---------- */
+  .railcta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: start;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .railcta:hover { border-color: var(--accent); background: var(--surface, transparent); }
+  .railcta b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .railcta i {
+    display: block;
+    margin-top: 0.15rem;
+    font-style: normal;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .railcta__live {
+    width: 8px; height: 8px; margin-top: 0.42rem;
+    border-radius: 50%;
+    background: #1f9d6b;
+    box-shadow: 0 0 0 0 rgba(31, 157, 107, 0.5);
+    animation: ctabeat 2.6s ease-out infinite;
+  }
+  @keyframes ctabeat {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31, 157, 107, 0.45); }
+    70% { box-shadow: 0 0 0 6px rgba(31, 157, 107, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .railcta__live { animation: none; }
+  }
+
   .railnav {
     display: flex;
     flex-direction: column;
@@ -612,7 +655,7 @@
     body { font-size: 9.6pt; line-height: 1.34; }
     .layout { display: block; max-width: none; padding: 0; gap: 0; }
     .rail { position: static; padding: 0; display: block; }
-    .controls, .railnav, .iconbtn, .status .dot, .footnote { display: none !important; }
+    .controls, .railnav, .iconbtn, .status .dot, .footnote, .railcta { display: none !important; }
     .badge { border: 0; padding: 0; margin: 0 0 0.5rem; gap: 0.4rem; }
     .badge__meta { padding-top: 0.4rem; gap: 0.15rem; }
     main { padding: 0 !important; }
@@ -683,6 +726,14 @@
       <button type="button" class="iconbtn" id="theme-toggle" aria-label="Toggle colour theme">◐</button>
     </div>
 
+    <a class="railcta" href="index.html" id="cta-projects">
+      <span class="railcta__live" aria-hidden="true"></span>
+      <span>
+        <b id="cta-title">See the work running</b>
+        <i id="cta-sub">screenshots, code and demos, screen by screen</i>
+      </span>
+    </a>
+
     <nav class="railnav" id="railnav" aria-label="Sections"><!-- rendered --></nav>
   </aside>
 
@@ -713,6 +764,10 @@ const C = {
         ["ROLE", "System Engineer / Backend"],
         ["LANG", "EN B2 · RU · KZ"],
       ],
+    },
+    cta: {
+      title: "See the work running",
+      sub: "Screenshots, code and demos, screen by screen",
     },
     nav: [
       ["summary", "Summary"],
@@ -1014,6 +1069,10 @@ const C = {
         ["ЦЕЛЬ", "System Engineer / backend"],
         ["ЯЗЫКИ", "EN B2 · RU · KZ"],
       ],
+    },
+    cta: {
+      title: "Посмотреть, что работает",
+      sub: "Скриншоты, код и демо — экран за экраном",
     },
     nav: [
       ["summary", "О себе"],
@@ -1329,6 +1388,10 @@ function render() {
   $("#b-role").textContent = d.brand.role;
   $("#b-status").textContent = d.brand.status;
   $("#b-meta").innerHTML = d.brand.meta.map(([, v]) => esc(v)).join(" · ");
+
+  /* rail link to the project page */
+  $("#cta-title").textContent = d.cta.title;
+  $("#cta-sub").textContent = d.cta.sub;
 
   /* rail nav */
   $("#railnav").innerHTML = d.nav

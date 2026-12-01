@@ -1449,7 +1449,7 @@ function applyLang() {
 document.querySelectorAll("[data-lang]").forEach((b) => {
   b.addEventListener("click", () => {
     lang = b.dataset.lang;
-    try { localStorage.setItem("ns-lang", lang); } catch (e) {}
+    try { localStorage.setItem("cv-lang", lang); } catch (e) {}
     applyLang();
   });
 });
@@ -1800,7 +1800,7 @@ if (runBtn) runBtn.addEventListener("click", runSpark);
    init
    ===================================================================== */
 try {
-  const saved = localStorage.getItem("ns-lang");
+  const saved = localStorage.getItem("cv-lang");
   if (saved === "en" || saved === "ru") lang = saved;
   const savedTheme = localStorage.getItem("cv-theme");
   if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
