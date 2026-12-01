@@ -5,13 +5,19 @@
 > I keep infrastructure running, build the AI assistants that run on top of it — and
 > own one product technically end to end.
 
-### 🔗 Live CV (bilingual EN / RU, switchable)
+### 🔗 Two pages, one source of facts
 
-- **English:** https://kavdas.github.io/cv/?lang=en
-- **Русский:** https://kavdas.github.io/cv/?lang=ru
-- PDF: [English](Nurdaulet_Sadvakas_CV_EN.pdf) · [Русский](Nurdaulet_Sadvakas_CV_RU.pdf)
+- **What is running — the project page:** https://kavdas.github.io/cv/
+  Screen-by-screen: every service I run, with the evidence — screenshots, real code,
+  architecture diagrams and three demos you can play with (borrower scoring, knowledge-base
+  retrieval, the log anomaly detector).
+- **The CV document:** https://kavdas.github.io/cv/cv.html — the same career as a printable
+  document, bilingual (`?lang=en` / `?lang=ru`).
+- PDF: [English](Nurdaulet_Sadvakas_CV_EN.pdf) · [Русский](Nurdaulet_Sadvakas_CV_RU.pdf),
+  generated from `cv.html` with headless Chrome.
 
-The page is a single self-contained `index.html` — no build step, no dependencies, works offline.
+Both pages are self-contained HTML — no build step, no dependencies, no framework. The only
+assets are the screenshots in `media/`.
 
 ---
 
@@ -45,10 +51,14 @@ I audited and now release, with v2 being built on Go, Flutter and PostgreSQL.
   off the live MVP (141 scoring / 257 finance cases).
 - **Melody House LLP (BIART)** — System Administrator · Internal Systems & Automation · *Jul 2026 – present*
   Windows Server / Linux infrastructure, Active Directory & GPO, network equipment, backup
-  and recovery verification. Bitrix24 CRM administration; customer-side lead on «Учётка»,
-  the school's accounting system built by an external vendor (requirements, the 29-page
-  specification, acceptance). Built and run the BIart Support Bot; building the school's
-  WordPress site; documented the sales and operations processes end to end.
+  and recovery verification. Built the company's CRM in Bitrix24 from scratch — pipelines,
+  deal cards, stage rules and payment automation, so a payment landing on a weekend is
+  recorded by itself. Run contracts with counterparties and payment requests end to end.
+  Designed «Учётка», the school's accounting system built by an external vendor: teacher
+  payroll, class scheduling, accounting flows, and subscriptions tied to Bitrix24 deals so
+  each one carries the responsible manager; ran requirements, the 29-page specification and
+  acceptance. Built and run the BIart Support Bot; building the school's WordPress site;
+  documented the sales and operations processes end to end.
 - **BI Education** — Full-stack Developer, Internship (AITANYM project) · *Mar – Aug 2026*
   Frontend & backend for an educational video platform; Python / Manim video pipeline; QA;
   outreach to partner schools. *Strong written reference available.*

@@ -1,0 +1,1602 @@
+<title>Nurdaulet Sadvakas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="System Administrator and AI / backend developer based in Astana, Kazakhstan. Bilingual CV and project card." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+
+<style>
+  /* ============================================================
+     TOKENS — light is the bare :root; dark redefines tokens only
+     ============================================================ */
+  :root {
+    --ground:      #faf9f7;
+    --surface:     #faf9f7;
+    --surface-2:   #f1f0ec;
+    --ink:         #17181a;
+    --ink-soft:    #4b4e52;
+    --muted:       #8a8d91;
+    --line:        #e6e3de;
+    --line-strong: #d7d4cd;
+    --accent:      #a4570f;
+    --accent-ink:  #8a480f;
+    --accent-soft: transparent;
+    --good:        #2f855a;
+
+    --font-display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    --font-body:    'Hanken Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', 'Consolas', monospace;
+
+    --maxw: 1080px;
+    --rail: 260px;
+    --radius: 4px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #121213;
+      --surface:     #121213;
+      --surface-2:   #1b1b1c;
+      --ink:         #eae9e7;
+      --ink-soft:    #b7b9bc;
+      --muted:       #83868a;
+      --line:        #29292a;
+      --line-strong: #38383a;
+      --accent:      #dc9349;
+      --accent-ink:  #e3a05f;
+      --accent-soft: transparent;
+      --good:        #55b586;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:      #121213;
+    --surface:     #121213;
+    --surface-2:   #1b1b1c;
+    --ink:         #eae9e7;
+    --ink-soft:    #b7b9bc;
+    --muted:       #83868a;
+    --line:        #29292a;
+    --line-strong: #38383a;
+    --accent:      #dc9349;
+    --accent-ink:  #e3a05f;
+    --accent-soft: transparent;
+    --good:        #55b586;
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.9rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  .layout {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 clamp(1.15rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* ---------- RAIL / access badge ---------- */
+  .rail {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: clamp(1.5rem, 4vw, 2.4rem) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    scrollbar-width: thin;
+  }
+
+  .badge {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .badge__top { display: block; }
+  .monogram { display: none; }
+
+  .badge__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.14rem;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .badge__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .badge__role {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  .badge__meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+  .status .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 22%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .status .dot { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 22%, transparent); }
+      50%      { box-shadow: 0 0 0 6px color-mix(in srgb, var(--good) 6%, transparent); }
+    }
+  }
+
+  /* ---------- controls ---------- */
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+  .segmented {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .segmented button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 0.65rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .segmented button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .segmented button + button { border-left: 1px solid var(--line-strong); }
+  .iconbtn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 4px;
+    width: 34px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.15s;
+  }
+  .iconbtn:hover { color: var(--ink); }
+
+  /* ---------- rail nav ---------- */
+  .railnav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    font-size: 0.86rem;
+  }
+  .railnav a {
+    display: block;
+    padding: 0.32rem 0;
+    color: var(--muted);
+    transition: color 0.15s;
+  }
+  .railnav a:hover { color: var(--ink); }
+  .railnav a.active { color: var(--accent); }
+
+  /* ============================================================
+     MAIN CONTENT
+     ============================================================ */
+  main { padding-block: clamp(1.5rem, 4vw, 2.4rem) 5rem; min-width: 0; }
+
+  .section {
+    padding-block: clamp(2.4rem, 6vw, 4.2rem);
+    border-top: 1px solid var(--line);
+  }
+  .section:first-child { border-top: 0; padding-top: 0; }
+  .section > .eyebrow { margin-top: 0; }
+
+  .section__head { max-width: 46ch; margin-bottom: 1.8rem; }
+  .section__head h2 { font-size: clamp(1.4rem, 3.2vw, 1.95rem); }
+  .section__head p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- hero / summary ---------- */
+  .hero h1 {
+    font-size: clamp(1.9rem, 5.2vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero__body {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 62ch;
+    font-size: 1.03rem;
+    color: var(--ink-soft);
+  }
+  .taglist {
+    margin-top: 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .chip { color: var(--muted); }
+  .chip:not(:last-child)::after { content: " · "; color: var(--line-strong); }
+
+  /* ---------- focus columns ---------- */
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+  }
+  .card { padding: 0; }
+  .card h3 {
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+  .card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .card li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .card li::before {
+    content: "–";
+    position: absolute; left: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- experience ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .job {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1.4rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job__period {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 0.2rem;
+  }
+  .job__period .now {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+  .job__org {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.06rem;
+    letter-spacing: -0.01em;
+  }
+  .job__role {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-top: 0.2rem;
+  }
+  .job__place {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  .job ul {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .job li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .job li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- projects ---------- */
+  .projects { display: flex; flex-direction: column; gap: 0; }
+  .project {
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .project:first-child { border-top: 0; padding-top: 0; }
+  .project__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .project__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    letter-spacing: -0.015em;
+  }
+  .project__meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex: none;
+  }
+  .project__tagline {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+  .project__summary {
+    margin-top: 0.8rem;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .project ul {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .project li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .project li::before {
+    content: "–";
+    position: absolute; left: 0;
+    color: var(--muted);
+  }
+  .stack {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .stack span { color: var(--muted); }
+  .stack span:not(:last-child)::after { content: " · "; color: var(--line-strong); }
+  .project__links {
+    margin-top: 0.7rem;
+    display: flex;
+    gap: 1rem;
+  }
+  .project__links a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+  }
+  .project__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2rem; }
+  .skillgroup h3 {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .skillgroup .items { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.7; }
+  .skillgroup .items span { color: var(--ink-soft); }
+  .skillgroup .items span:not(:last-child)::after { content: ", "; color: var(--muted); }
+
+  /* ---------- reference ---------- */
+  .quote {
+    border-left: 2px solid var(--line-strong);
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    margin: 0;
+  }
+  .quote p {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .quote .sub {
+    margin-top: 1rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+  }
+  .quote footer {
+    margin-top: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .quote footer b { color: var(--ink-soft); font-weight: 600; }
+  .refnote { margin-top: 1.4rem; font-size: 0.85rem; color: var(--muted); }
+
+  /* ---------- strengths / languages ---------- */
+  .stack-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .strengths { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .strengths li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .strengths li::before {
+    content: "–";
+    position: absolute; left: 0;
+    color: var(--muted);
+  }
+  .langs { display: flex; flex-direction: column; gap: 0.6rem; }
+  .langrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .langrow b { font-family: var(--font-display); font-weight: 600; }
+  .langrow span { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+
+  /* ---------- contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0;
+  }
+  .contact-card .k {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-card .v {
+    font-size: 0.98rem;
+    color: var(--ink);
+    word-break: break-word;
+    text-underline-offset: 3px;
+  }
+  a.contact-card:hover .v { color: var(--accent); text-decoration: underline; }
+  .footnote {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    .rail {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+    .railnav { display: none; }
+    main { padding-top: 2rem; }
+    .job { grid-template-columns: 1fr; gap: 0.5rem; }
+    .job__period { padding-top: 0; }
+    .stack-two { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .project__head { flex-direction: column; gap: 0.3rem; }
+  }
+
+  /* ============================================================
+     PRINT — a real one-file CV
+     ============================================================ */
+  @media print {
+    @page { margin: 12mm 12mm; }
+    :root { --ground:#fff; --surface:#fff; --surface-2:#fff; --ink:#000; --ink-soft:#1a1a1a; --muted:#3a3a3a; --line:#c8c8c8; --line-strong:#aaa; --accent:#8f4610; --accent-ink:#8f4610; --accent-soft:#fff; }
+    html, body { background: #fff; }
+    body { font-size: 9.6pt; line-height: 1.34; }
+    .layout { display: block; max-width: none; padding: 0; gap: 0; }
+    .rail { position: static; padding: 0; display: block; }
+    .controls, .railnav, .iconbtn, .status .dot, .footnote { display: none !important; }
+    .badge { border: 0; padding: 0; margin: 0 0 0.5rem; gap: 0.4rem; }
+    .badge__meta { padding-top: 0.4rem; gap: 0.15rem; }
+    main { padding: 0 !important; }
+
+    .section { border-top: 1px solid var(--line); padding-block: 0.5rem !important; }
+    .section:first-child { padding-top: 0 !important; }
+    .section > .eyebrow { margin-bottom: 0.35rem; }
+    .section__head { margin-bottom: 0.55rem; max-width: none; }
+    .section__head p { margin-top: 0.2rem; }
+
+    .hero h1 { font-size: 15pt !important; max-width: none; }
+    .hero__body { margin-top: 0.5rem; gap: 0.4rem; font-size: 9.6pt; }
+    .taglist { margin-top: 0.6rem; font-size: 8pt; }
+
+    h2 { font-size: 12pt !important; }
+    .cols { gap: 0.5rem; }
+    .project, .contact-card { border: 1px solid var(--line); padding: 0.6rem !important; break-inside: avoid; }
+    .card { padding: 0 !important; }
+    .card h3 { margin-bottom: 0.4rem; }
+    .card ul, .job ul, .project ul { gap: 0.2rem !important; margin-top: 0.4rem !important; }
+
+    .job { grid-template-columns: 108px 1fr; gap: 0.7rem; padding: 0.5rem 0 !important; break-inside: avoid; }
+    .job ul { margin-top: 0.35rem !important; }
+
+    .projects { gap: 0.5rem; }
+    .project__summary { margin-top: 0.4rem; }
+    .stack { margin-top: 0.5rem; font-size: 7.6pt; }
+
+    .skills { gap: 0.6rem 1.4rem; }
+    .skillgroup h3 { margin-bottom: 0.3rem; }
+    .skillgroup .items { font-size: 8pt; }
+
+    .quote p { font-size: 11pt; }
+    .quote .sub { margin-top: 0.5rem; }
+    .quote footer { margin-top: 0.6rem; }
+    .stack-two { gap: 1rem; }
+    .strengths { gap: 0.3rem; }
+    .contact-grid { gap: 0.5rem; }
+
+    .eyebrow, h2, h3 { break-after: avoid; }
+    .skillgroup, #reference, #contact, #strengths .stack-two { break-inside: avoid; }
+
+    .reveal { opacity: 1 !important; transform: none !important; }
+    a { color: #000; }
+  }
+</style>
+
+<div class="layout">
+  <aside class="rail">
+    <div class="badge">
+      <div class="badge__top">
+        <div class="monogram">NS</div>
+        <div>
+          <div class="badge__name" id="b-name">Nurdaulet Sadvakas</div>
+          <div class="badge__kicker" id="b-kicker">Curriculum Vitae</div>
+        </div>
+      </div>
+      <div class="badge__role" id="b-role">System Administrator · AI / Backend Developer</div>
+      <div class="status"><span class="dot"></span><span id="b-status">Open to work</span></div>
+      <div class="badge__meta" id="b-meta"><!-- rendered --></div>
+    </div>
+
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button type="button" class="iconbtn" id="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </div>
+
+    <nav class="railnav" id="railnav" aria-label="Sections"><!-- rendered --></nav>
+  </aside>
+
+  <main id="main">
+    <noscript>
+      <p style="padding:2rem 0;font-family:var(--font-mono);">
+        Nurdaulet Sadvakas — System Administrator &amp; AI / backend developer, Astana, Kazakhstan.<br />
+        nurdaulet.sadvakas@gmail.com · +7 776 544 95 08 · github.com/Kavdas<br />
+        Enable JavaScript for the full bilingual CV.
+      </p>
+    </noscript>
+  </main>
+</div>
+
+<script>
+/* ================================================================
+   CONTENT — full bilingual source of truth
+   ================================================================ */
+const C = {
+  en: {
+    dir: "Curriculum Vitae",
+    brand: {
+      name: "Nurdaulet Sadvakas",
+      role: "System Administrator · Backend & AI Developer · Product Tech Lead",
+      status: "Open to work",
+      meta: [
+        ["LOC", "Astana, Kazakhstan"],
+        ["ROLE", "System Engineer / Backend"],
+        ["LANG", "EN B2 · RU · KZ"],
+      ],
+    },
+    nav: [
+      ["summary", "Summary"],
+      ["focus", "Focus now"],
+      ["experience", "Experience"],
+      ["projects", "Projects"],
+      ["skills", "Skills"],
+      ["education", "Education"],
+      ["reference", "Reference"],
+      ["contact", "Contact"],
+    ],
+    summary: {
+      eyebrow: "Summary",
+      h1: ['I keep infrastructure running — and build the ', 'AI assistants', ' that run on top of it.'],
+      body: [
+        "System administrator with current, hands-on responsibility for Windows and Linux infrastructure, Active Directory and Group Policy, network equipment, and the Bitrix24 CRM / internal business systems a sales team runs on — backed by a formal foundation in cybersecurity and backend development.",
+        "In parallel I ship production AI assistants — retrieval-augmented generation over a Markdown knowledge base with Voyage AI embeddings and the Claude API, delivered as Telegram bots on aiogram — and I own one product technically end to end: AIPATER, a property buy-out and installment service, where I took over an outsourced MVP, audited it, run its store releases and am building v2 on Go, Flutter and PostgreSQL. Bachelor of Cybersecurity, Astana IT University.",
+      ],
+      tags: ["Windows Server", "Active Directory / GPO", "Linux · TCP/IP", "Python · FastAPI", "Go · Flutter", "RAG · embeddings", "Claude API", "Docker", "WordPress", "Bitrix24"],
+    },
+    focus: {
+      eyebrow: "Focus now",
+      h2: "Three tracks, run together",
+      lead: "Infrastructure is the day job. Backend and applied AI is the build habit. On top of both sits technical ownership of a product — architecture, releases, and the code other people write. Automation, monitoring and reliable deployment show up in all three.",
+      cols: [
+        ["Systems & infrastructure", [
+          "Windows Server and Linux administration",
+          "Active Directory, Group Policy (GPO)",
+          "Network equipment, TCP/IP, monitoring",
+          "Backup, recovery verification, documentation",
+          "Bitrix24 CRM and internal business systems",
+        ]],
+        ["Applied AI & backend", [
+          "RAG pipelines: chunking, embeddings, similarity search",
+          "Claude API answer synthesis, prompting, cost budgets",
+          "Telegram bots on aiogram 3, FastAPI services",
+          "Go services, PostgreSQL schema design, Docker delivery",
+        ]],
+        ["Product & delivery", [
+          "Technical ownership of AIPATER: MVP audit, v2 architecture",
+          "Releases to App Store / TestFlight and Google Play",
+          "Requirements, specifications and vendor acceptance",
+          "Architecture decision records and technical documentation",
+        ]],
+      ],
+    },
+    experience: {
+      eyebrow: "Experience",
+      h2: "Where I have worked",
+      jobs: [
+        {
+          org: "AIPATER", role: "Technical Lead / Product Owner", place: "Astana · real-estate fintech",
+          period: "Nov 2026", now: "present",
+          bullets: [
+            "Own the technical side of a property buy-out and installment service: client mobile app, staff CRM and a single API behind both.",
+            "Audited the outsourced MVP (React + Capacitor client, Node.js API, MongoDB Atlas) into a prioritized list of release blockers: a demo mode giving every client the same password in production, rate limiting that collapsed into one shared bucket behind the platform proxy, request bodies corrupting Cyrillic, and no forced-update path for old installations.",
+            "Run deployment and release: three services on Railway (API, web client, CRM), the App Store / TestFlight and Google Play paths, key custody for AES-256-GCM document encryption; raised the personal-data residency question for legal review instead of assuming it away.",
+            "Designing and building v2: Go API over a normalized PostgreSQL schema, Flutter client, Next.js CRM, with each choice recorded as an ADR.",
+            "Ported the deterministic scoring and finance engines from JavaScript to Go under a parity rule — same input, same number — against fixtures captured off the live MVP (141 scoring, 257 finance cases); known defects are reproduced deliberately and pinned by tests, so scores already shown to clients cannot shift.",
+          ],
+        },
+        {
+          org: "Melody House LLP (BIART)", role: "System Administrator · Internal Systems & Automation", place: "Astana, Kazakhstan",
+          period: "Jul 2026", now: "present",
+          bullets: [
+            "Run server infrastructure on Windows Server and Linux; administer Active Directory and Group Policy Objects (GPO).",
+            "Configure, monitor and maintain network equipment at the TCP/IP level; own data backup and recovery verification.",
+            "Built the company's CRM in Bitrix24 from scratch: deal cards, pipelines and stage rules for the sales team, plus payment automation — a payment that lands on a weekend is now recorded by itself, so clients pay on the day that suits them instead of waiting for a manager on Monday.",
+            "Run contracts with counterparties and payment requests end to end, from the draft to the money leaving.",
+            "Designed «Uchyotka», the school's accounting system built by an external vendor around Bitrix24: teacher payroll, class scheduling and the accounting flows, with subscriptions tied to Bitrix24 deals so every subscription shows the manager responsible for its deal.",
+            "Run the customer side of that project: collected the requirements, consolidated the 29-page specification and run acceptance — rejecting vendor refusals that would have left phantom school debt and inflated payroll totals.",
+            "Built and run the BIart Support Bot — a Telegram assistant answering staff questions on Bitrix24 and «Uchyotka» from a knowledge base (RAG + Claude API), escalating to a live operator when it cannot answer.",
+            "Design and build BIart's school website — a custom bilingual (RU/KZ) WordPress block theme from the brand book, with security and SEO hardening.",
+            "Support users, and documented the company's sales and operations processes end to end.",
+          ],
+        },
+        {
+          org: "BI Education", role: "Full-stack Developer — Internship", place: "Astana · AITANYM project team",
+          period: "Mar – Aug 2026",
+          bullets: [
+            "Built and maintained frontend and backend for the AITANYM platform — video lessons for school students across Kazakhstan.",
+            "Wrote Python / Manim scripts that render professional-quality educational videos; designed shorter production workflows that measurably sped up the whole team.",
+            "Acted as QA engineer for the platform website: tested, found issues, shipped fixes during development.",
+            "Worked with databases and REST APIs on product tasks.",
+            "Drove outreach: presented the project to partner-school administrations in person, prepared and negotiated cooperation agreements.",
+            "Ran the project's official media account — content, client communication, technical support.",
+          ],
+        },
+        {
+          org: "Qazaq Cyber Sport Federation", role: "Frontend Developer — Internship", place: "Astana, Kazakhstan",
+          period: "Feb – May 2025",
+          bullets: [
+            "Maintained and developed the federation's official site on WordPress — theme templates, custom CSS / JS, and page building.",
+            "Reworked the site structure and visual design; worked with PHP template files and plugins.",
+          ],
+        },
+        {
+          org: "Qazaq Cyber Sport Federation", role: "Frontend Developer — Internship", place: "Astana, Kazakhstan",
+          period: "May – Jul 2024",
+          bullets: [
+            "Fixed UI bugs and interface issues on the official WordPress site.",
+            "Improved cross-device responsiveness; updated pages and content to new requirements.",
+          ],
+        },
+      ],
+    },
+    projects: {
+      eyebrow: "Projects",
+      h2: "Project card",
+      lead: "Selected work, real and side — kept to the ones that stand on their own technically.",
+      items: [
+        {
+          name: "AIPATER", meta: "Tech lead · 2026 · commercial",
+          tagline: "Property buy-out and installment service — app, CRM, API",
+          summary: "A real-estate fintech product: the client fills in a questionnaire, uploads documents and gets a preliminary borrower score; staff move the application through a CRM. I took over an MVP written by an outside developer and am building v2 while that MVP ships.",
+          points: [
+            "Deterministic borrower scoring, deliberately not an LLM: six weighted factors — income and its proof, debt load, employment, documents, questionnaire completeness, payment discipline — giving a 0–100 score, an A–E class, stop-flags and a comfortable / maximum payment.",
+            "v2 API written in Go (41 files, ~11k lines) over a normalized PostgreSQL schema, replacing a Node.js server whose entire data access lived in one 2,100-line file.",
+            "Parity testing as a rule: scoring and finance ported against fixtures captured off the live MVP — 141 and 257 cases — so no migrated client's score can move by a point.",
+            "Documents encrypted with AES-256-GCM; scrypt password hashing; session tokens stored only as SHA-256 hashes with a TTL; five staff roles with per-client assignment.",
+            "Release engineering: Railway deployment of API, web client and CRM; store submission paths; a minimum-version check so retired installs cannot keep talking to an old API.",
+          ],
+          stack: ["Go", "Flutter", "PostgreSQL", "Node.js", "React", "MongoDB", "Railway", "Docker"],
+        },
+        {
+          name: "BIart Support Bot", meta: "Sole dev · 2026",
+          tagline: "Internal employee-support assistant on Telegram",
+          summary: "Answers staff questions about Bitrix24 and the internal accounting system from a knowledge base, and hands off to a live operator when it cannot — relaying messages both ways.",
+          points: [
+            "RAG over a Markdown knowledge base: chunking, Voyage AI embeddings, cosine similarity in numpy — one SQLite file, no Postgres, no vector database, nothing to operate.",
+            "Answer synthesis with the Claude API in graded modes: relay-only → quote mode → full AI answers, so the bot is useful before a single API key is paid for.",
+            "Access by approval: a new employee writes, admins get inline buttons (sales / methodist / reject) — the internal knowledge base is never served to an unapproved account. Roles: employee / operator / admin.",
+            "Daily token and call budgets with graceful degradation: over the limit the bot answers from quotes without calling the model and alerts admins; plus per-user throttling.",
+            "Runs unattended — systemd with Restart=always on Linux, Task Scheduler on Windows; the real knowledge base stays out of git, only the format and synthetic samples are published.",
+          ],
+          stack: ["Python", "aiogram 3", "SQLite", "Voyage AI embeddings", "Claude API", "numpy", "pytest"],
+        },
+        {
+          name: "AITANYM — video pipeline", meta: "Dev & QA · 2026",
+          tagline: "Production system for educational lesson videos",
+          summary: "Tooling behind BI Education's AITANYM project, producing lesson videos for Kazakhstani schools.",
+          points: [
+            "Python + Manim scripts that render animated educational videos.",
+            "A streamlined multi-step production workflow adopted across the team.",
+            "QA of the delivery website: test, report, fix.",
+          ],
+          stack: ["Python", "Manim", "REST APIs", "SQL"],
+        },
+        {
+          name: "Softly — finance tracker", meta: "Sole dev · 2026 · personal",
+          tagline: "Go service + PostgreSQL + installable PWA",
+          summary: "Turns bank notifications and statements (Kaspi, Freedom, Halyk and others) into categorized analytics. Included as a technical showcase.",
+          points: [
+            "Free-text notification parser: amount, currency, merchant, card, balance — handles RU / KZ / translit / EN, filters out one-time codes.",
+            "Statement import (CSV / XLSX / PDF) with header and heuristic column detection; deduplication across push and statement rows.",
+            "Rules engine, 20+ categories tuned for Kazakhstani merchants; analytics: category trend vs last month, yearly dynamics, month-end forecast, budgets.",
+            "Offline-capable PWA, IMAP poller, single self-hosted binary with the web UI embedded.",
+          ],
+          stack: ["Go", "PostgreSQL", "PWA", "Docker", "IMAP"],
+        },
+        {
+          name: "BIart — school website", meta: "WordPress · 2026",
+          tagline: "Custom WordPress block theme, built from a brand book",
+          summary: "Designing and building BIart's public site from scratch: a bespoke WordPress block theme in two languages (RU / KZ), matched to the school's brand book.",
+          points: [
+            "Custom block theme — native WordPress blocks only, self-hosted brand fonts, brand palette, no page builder.",
+            "Bilingual RU / KZ site with a generated KZ content pipeline and correct hreflang.",
+            "Security and SEO hardening: CSP and locked-down headers, XML-RPC disabled, structured data (JSON-LD), Open Graph.",
+            "A hand-built photo carousel and a local Docker (wp-env) workflow for section-by-section review against the design.",
+            "Custom oEmbed integration for embedded content (Yandex Maps), and a review wall sourced from the school's real listings (2GIS) rather than placeholder copy.",
+          ],
+          stack: ["WordPress", "PHP", "JavaScript", "Docker (wp-env)"],
+          links: [["Live demo — kavdas.github.io/biart-demo", "https://kavdas.github.io/biart-demo/"]],
+        },
+        {
+          name: "Sift — self-hosted log triage", meta: "Sole dev · 2026 · public",
+          tagline: "Statistical anomaly detection + AI incident briefs for logs",
+          summary: "A portfolio project built to show systems administration and applied AI as one artifact: mines templates out of raw logs, catches what's statistically unusual, correlates findings into incidents, and writes the on-call brief. It now also watches this portfolio's own production service — the BIart Support Bot.",
+          points: [
+            "Online Drain-algorithm template mining — millions of log lines collapse into a few dozen templates, no training corpus, no regexes to maintain.",
+            "Four independent statistical detectors — new signature, volume spike (normalized per service), error-rate shift and more — each a pure, readable function.",
+            "Incident briefs written by 16 heuristic playbooks or by an LLM, with log content always treated as untrusted input (prompt-injection defended).",
+            "Desktop mode with a tray icon and live status; 267 tests, ruff and mypy clean, CI on GitHub Actions.",
+          ],
+          stack: ["Python", "FastAPI", "SQLAlchemy (async)", "SQLite", "Claude API", "pytest", "CI/CD"],
+          links: [["Code — github.com/Kavdas/sift", "https://github.com/Kavdas/sift"]],
+        },
+        {
+          name: "svidanie-astana", meta: "Developer · 2026 · commercial",
+          tagline: "Booking site for date nights in a panoramic dome",
+          summary: "Online booking for romantic dates, birthdays and proposals in Astana: the client picks a package and a slot and pays 50% up front via Kaspi; the owner runs orders from an admin panel instead of a chat thread.",
+          points: [
+            "Real-time slot availability that accounts for package duration and the time needed to reset the room; booking without registration.",
+            "Two-role admin panel (administrator / manager), including a manager workspace that shows free time during a phone call and books on the client's behalf; staff are added and removed from the panel itself.",
+            "Permissions enforced in the database with Row Level Security, not just hidden buttons; Supabase Auth for authentication.",
+            "Telegram notifications for new requests and payments; the payments module left as an explicit stub, because Kaspi gives individuals no automatic payment confirmation.",
+            "Split hosting: static frontend on Vercel proxying /api/* to a dockerized NestJS backend on Railway.",
+          ],
+          stack: ["NestJS", "TypeScript", "Supabase (PostgreSQL)", "Vanilla JS", "Vercel", "Railway"],
+          links: [["Code — github.com/Kavdas/svidanie-astana", "https://github.com/Kavdas/svidanie-astana"]],
+        },
+        {
+          name: "Second Brain — Telegram bot", meta: "Sole dev · 2026 · personal",
+          tagline: "Files everything you send it into an Obsidian vault",
+          summary: "Send it a link, a thought, a photo or a voice note and it writes the result into the right folder of a Markdown knowledge base — sources, concepts, entities, project journals, dated tasks — instead of dumping everything into one inbox.",
+          points: [
+            "Python standard library only at the core; the one optional dependency is faster-whisper, so voice notes are transcribed locally and nothing leaves the machine.",
+            "Routing by meaning: links become source notes carrying the page title, a mention of a project is appended to that project's journal (matched through card aliases, with Russian case endings), a task with a deadline goes to the task folder, Google Calendar and a Telegram reminder.",
+            "Edit the message in Telegram and the bot edits what it already wrote — the note, the task, the calendar event — instead of saving a second copy.",
+            "Household and study loops on the same vault: a shopping list with per-item buttons synced back to Obsidian, recurring lessons that re-schedule themselves when a day is missed, an evening digest of study tracks that have gone quiet.",
+          ],
+          stack: ["Python (stdlib)", "Telegram Bot API", "faster-whisper", "Obsidian / Markdown", "Google Calendar API", "systemd"],
+        },
+        {
+          name: "QCSF — official website", meta: "Frontend intern · 2024–2025",
+          tagline: "WordPress site for the Qazaq Cyber Sport Federation",
+          summary: "Two internships maintaining and modernizing the federation's public site — built on WordPress rather than static HTML.",
+          points: [
+            "Worked inside the WordPress theme: template files, custom CSS / JS, responsive fixes.",
+            "Page building and content — menus, media, block layout.",
+            "Restructured the information architecture and refreshed the visual design.",
+            "Edited PHP template code and configured plugins.",
+          ],
+          stack: ["WordPress", "PHP", "HTML", "CSS", "JavaScript"],
+        },
+      ],
+    },
+    skills: {
+      eyebrow: "Skills",
+      h2: "Capabilities",
+      groups: [
+        ["System administration", ["Windows Server", "Active Directory", "Group Policy (GPO)", "Linux", "TCP/IP", "Network equipment", "Backup & recovery", "Monitoring & logging", "Technical documentation"]],
+        ["Business systems & CRM", ["Bitrix24 — CRM administration", "Deal cards, pipelines & stage rules", "Internal sales / accounting systems", "Requirements & specifications", "Vendor management & acceptance", "User support & onboarding", "Process documentation"]],
+        ["Backend & AI", ["Python", "Go", "FastAPI", "Flask", "REST API", "RAG", "Embeddings (Voyage AI)", "Claude API", "aiogram 3", "Node.js", "NestJS"]],
+        ["Data", ["PostgreSQL", "SQLite", "MongoDB", "SQLAlchemy (async)", "Alembic", "Row Level Security"]],
+        ["Frontend & CMS", ["HTML", "CSS", "JavaScript", "TypeScript", "Flutter (Dart)", "WordPress", "PHP", "PWA"]],
+        ["DevOps & tools", ["Docker", "Docker Compose", "Git", "Linux CLI", "systemd", "Railway", "pytest", "CI/CD (GitHub Actions)", "DBeaver", "Postman"]],
+        ["Security", ["Network security", "Malware analysis", "Threat detection", "Secure programming", "Logging & monitoring"]],
+      ],
+    },
+    education: {
+      eyebrow: "Education",
+      h2: "Education",
+      items: [
+        {
+          school: "Astana IT University", degree: "B.Sc. — Cybersecurity", place: "Astana, Kazakhstan",
+          period: "Sep 2022 – Jun 2025",
+          detail: "Core coursework: network security, operating systems (Linux), databases, computer networks, secure programming, malware analysis, web technologies.",
+        },
+      ],
+    },
+    reference: {
+      eyebrow: "Reference",
+      h2: "From the BI Education letter",
+      quote: "By the end of his internship, Nurdaulet had become an essential and, in many respects, irreplaceable member of the team.",
+      sub: "The letter also notes he was “one of the most consistent sources of new ideas within the team,” that he adapted quickly to new tools and responsibilities, and that his contribution ran across development, QA, marketing and media.",
+      by: [
+        ["Gulnara Tanbayeva", "Mentor, AITANYM project — BI Education"],
+        ["Ilyas Sartayev", "CTO, BI Education"],
+      ],
+      note: "Full recommendation letter (BI Education, August 2026) available on request.",
+    },
+    strengths: {
+      eyebrow: "Working style",
+      h2: "Strengths",
+      items: [
+        "Highly proactive — repeatedly the initiator of new ideas (noted in the BI Education reference).",
+        "Fast learner; adapts quickly to new tools and responsibilities.",
+        "Strong analytical and problem-solving thinking.",
+        "Effective both solo and as part of a team.",
+        "Responsible and disciplined, with a consistently high standard of delivery.",
+      ],
+      langTitle: "Languages",
+      langs: [["English", "B2 · Upper-Intermediate"], ["Russian", "Native / Fluent"], ["Kazakh", "Native"]],
+    },
+    contact: {
+      eyebrow: "Contact",
+      h2: "Get in touch",
+      lead: "Based in Astana, Kazakhstan. Open to System Engineer, System Administrator and backend / AI roles.",
+      links: [
+        ["Email", "nurdaulet.sadvakas@gmail.com", "mailto:nurdaulet.sadvakas@gmail.com"],
+        ["Phone", "+7 776 544 95 08", "tel:+77765449508"],
+        ["GitHub", "github.com/Kavdas", "https://github.com/Kavdas"],
+        ["LinkedIn", "linkedin.com/in/nurdaulet-sadvakas", "https://www.linkedin.com/in/nurdaulet-sadvakas-21a6902b0/"],
+        ["Projects", "what is running right now", "index.html"],
+      ],
+      foot: "Print this page (Ctrl/Cmd + P) for a one-page CV.",
+    },
+  },
+
+  ru: {
+    dir: "Резюме",
+    brand: {
+      name: "Нурдаулет Садвакас",
+      role: "Системный администратор · backend/AI-разработчик · technical lead",
+      status: "Открыт к предложениям",
+      meta: [
+        ["ГОРОД", "Астана, Казахстан"],
+        ["ЦЕЛЬ", "System Engineer / backend"],
+        ["ЯЗЫКИ", "EN B2 · RU · KZ"],
+      ],
+    },
+    nav: [
+      ["summary", "О себе"],
+      ["focus", "Сейчас"],
+      ["experience", "Опыт"],
+      ["projects", "Проекты"],
+      ["skills", "Навыки"],
+      ["education", "Образование"],
+      ["reference", "Рекомендация"],
+      ["contact", "Контакты"],
+    ],
+    summary: {
+      eyebrow: "О себе",
+      h1: ['Держу инфраструктуру в строю — и строю поверх неё ', 'AI-ассистентов', '.'],
+      body: [
+        "Системный администратор с действующим практическим опытом сопровождения инфраструктуры Windows и Linux, Active Directory и групповых политик, сетевого оборудования, а также Bitrix24 CRM и внутренних бизнес-систем, в которых работает отдел продаж, — с профильной базой в кибербезопасности и backend-разработке.",
+        "Параллельно разрабатываю production-ассистентов на базе ИИ — RAG по базе знаний в Markdown на эмбеддингах Voyage AI и Claude API, в виде Telegram-ботов на aiogram — и технически веду продукт целиком: AIPATER, сервис выкупа недвижимости с рассрочкой, где я принял MVP от внешнего разработчика, провёл его разбор, отвечаю за релизы в сторы и строю v2 на Go, Flutter и PostgreSQL. Бакалавр кибербезопасности, Astana IT University.",
+      ],
+      tags: ["Windows Server", "Active Directory / GPO", "Linux · TCP/IP", "Python · FastAPI", "Go · Flutter", "RAG · embeddings", "Claude API", "Docker", "WordPress", "Bitrix24"],
+    },
+    focus: {
+      eyebrow: "Сейчас",
+      h2: "Три направления параллельно",
+      lead: "Основная работа — инфраструктура. Постоянная практика — backend и прикладной ИИ. Поверх обоих — техническое ведение продукта: архитектура, релизы и код, который пишут другие. Автоматизация, мониторинг и надёжный деплой нужны во всех трёх.",
+      cols: [
+        ["Системы и инфраструктура", [
+          "Администрирование Windows Server и Linux",
+          "Active Directory, групповые политики (GPO)",
+          "Сетевое оборудование, TCP/IP, мониторинг",
+          "Резервное копирование, проверка восстановления, документация",
+          "Bitrix24 CRM и внутренние бизнес-системы",
+        ]],
+        ["Прикладной ИИ и backend", [
+          "RAG-пайплайны: чанкинг, эмбеддинги, поиск по сходству",
+          "Синтез ответов через Claude API, промптинг, лимиты расходов",
+          "Telegram-боты на aiogram 3, сервисы на FastAPI",
+          "Сервисы на Go, проектирование схемы PostgreSQL, Docker",
+        ]],
+        ["Продукт и релизы", [
+          "Техническое ведение AIPATER: разбор MVP, архитектура v2",
+          "Релизы в App Store / TestFlight и Google Play",
+          "Требования, ТЗ и приёмка работ подрядчика",
+          "ADR-решения и техническая документация",
+        ]],
+      ],
+    },
+    experience: {
+      eyebrow: "Опыт",
+      h2: "Где я работал",
+      jobs: [
+        {
+          org: "AIPATER", role: "Technical lead / владелец продукта", place: "Астана · финтех в недвижимости",
+          period: "Ноябрь 2026", now: "по наст. время",
+          bullets: [
+            "Веду техническую сторону сервиса выкупа недвижимости с последующей рассрочкой: мобильное приложение клиента, CRM для сотрудников и единый API под ними.",
+            "Разобрал MVP внешнего разработчика (клиент на React + Capacitor, API на Node.js, MongoDB Atlas) и свёл находки в приоритетный список блокеров релиза: демо-режим с одним паролем на всех клиентов в production, лимит запросов, схлопывающийся в одно общее ведро за прокси платформы, сборка тела запроса, бьющая русский текст, и отсутствие принудительного обновления старых установок.",
+            "Отвечаю за деплой и релиз: три сервиса в Railway (API, веб-клиент, CRM), пути публикации в App Store / TestFlight и Google Play, хранение ключа шифрования документов AES-256-GCM; вопрос о локализации персональных данных зафиксирован для юриста, а не замолчан.",
+            "Проектирую и пишу v2: API на Go поверх нормализованной схемы PostgreSQL, клиент на Flutter, CRM на Next.js; каждое решение оформлено как ADR.",
+            "Перенёс детерминированный скоринг и финансовый движок с JavaScript на Go по правилу паритета — тот же вход, то же число — сверив с эталонами с живого MVP (141 случай скоринга, 257 финансовых); известные дефекты воспроизведены осознанно и закреплены тестами, чтобы уже показанные клиентам баллы не поехали.",
+          ],
+        },
+        {
+          org: "ТОО Melody House (BIART)", role: "Системный администратор · внутренние системы и автоматизация", place: "Астана, Казахстан",
+          period: "Июль 2026", now: "по наст. время",
+          bullets: [
+            "Администрирую серверную инфраструктуру на Windows Server и Linux; веду Active Directory и объекты групповых политик (GPO).",
+            "Настраиваю, мониторю и обслуживаю сетевое оборудование на уровне TCP/IP; отвечаю за резервное копирование и контроль восстановления данных.",
+            "Построил CRM компании в Bitrix24 с нуля: карточки сделок, воронки и правила стадий для отдела продаж плюс автоматизация оплат — платёж, пришедший в выходной, теперь учитывается сам, и клиент платит в удобный ему день, а не ждёт менеджера до понедельника.",
+            "Веду договоры с контрагентами и заявки на оплату от начала до конца — от проекта договора до ухода денег.",
+            "Спроектировал «Учётку» — учётную систему школы, которую пишет подрядчик в связке с Bitrix24: зарплаты педагогов, расписание обучения и бухгалтерские направления, а абонементы привязаны к сделкам Bitrix24, и по каждому видно ответственного менеджера.",
+            "Веду этот проект со стороны заказчика: собрал требования, свёл итоговое ТЗ на 29 страниц и веду приёмку — не принял отказы подрядчика, оставлявшие фантомный долг школы и завышенные итоги по зарплате.",
+            "Разработал и поддерживаю BIart Support Bot — Telegram-ассистента, который отвечает сотрудникам по Bitrix24 и «Учётке» по базе знаний (RAG + Claude API), а когда не может — передаёт диалог живому оператору.",
+            "Проектирую и строю сайт школы BIart — авторскую двуязычную (RU/KZ) блочную тему WordPress по брендбуку, с усилением безопасности и SEO.",
+            "Поддерживаю пользователей; описал процессы продаж и операционной работы компании от начала до конца.",
+          ],
+        },
+        {
+          org: "BI Education", role: "Full-stack разработчик — стажировка", place: "Астана · команда проекта AITANYM",
+          period: "Март – авг. 2026",
+          bullets: [
+            "Разрабатывал и поддерживал frontend и backend платформы AITANYM — видеоуроки для школьников по всему Казахстану.",
+            "Писал скрипты на Python / Manim для рендера видеоуроков профессионального качества; предложил более короткие процессы продакшена, заметно ускорившие всю команду.",
+            "Выступал QA-инженером сайта платформы: тестировал, находил проблемы, вносил исправления в ходе разработки.",
+            "Работал с базами данных и REST API в рамках продуктовых задач.",
+            "Развивал охват проекта: лично презентовал его администрациям школ-партнёров, готовил и согласовывал договоры о сотрудничестве.",
+            "Вёл официальный медиа-аккаунт проекта — контент, общение с клиентами, техподдержка.",
+          ],
+        },
+        {
+          org: "Qazaq Cyber Sport Federation", role: "Frontend-разработчик — стажировка", place: "Астана, Казахстан",
+          period: "Февр. – май 2025",
+          bullets: [
+            "Поддерживал и развивал официальный сайт федерации на WordPress — шаблоны темы, кастомные CSS / JS, сборка страниц.",
+            "Переработал структуру и визуальное оформление; работал с PHP-шаблонами и плагинами.",
+          ],
+        },
+        {
+          org: "Qazaq Cyber Sport Federation", role: "Frontend-разработчик — стажировка", place: "Астана, Казахстан",
+          period: "Май – июль 2024",
+          bullets: [
+            "Исправлял UI-баги и ошибки интерфейса на официальном сайте на WordPress.",
+            "Улучшал адаптивность под разные устройства; обновлял страницы и контент под новые требования.",
+          ],
+        },
+      ],
+    },
+    projects: {
+      eyebrow: "Проекты",
+      h2: "Карточка проектов",
+      lead: "Избранные работы — рабочие и «для себя» — только те, что самостоятельно сильны технически.",
+      items: [
+        {
+          name: "AIPATER", meta: "Technical lead · 2026 · коммерческий",
+          tagline: "Выкуп недвижимости с рассрочкой — приложение, CRM, API",
+          summary: "Финтех-продукт в недвижимости: клиент заполняет анкету, загружает документы и получает предварительный скоринг; сотрудники ведут заявку в CRM. Я принял MVP, написанный внешним разработчиком, и строю v2, пока MVP идёт в сторы.",
+          points: [
+            "Детерминированный скоринг заёмщика — сознательно не LLM: шесть взвешенных факторов (доход и его подтверждение, долговая нагрузка, занятость, документы, полнота анкеты, платёжная дисциплина) дают балл 0–100, класс A–E, стоп-флаги и комфортный / предельный платёж.",
+            "API v2 на Go (41 файл, ~11 тыс. строк) поверх нормализованной схемы PostgreSQL — вместо Node.js-сервера, где весь доступ к данным жил в одном файле на 2100 строк.",
+            "Паритет как правило, а не надежда: скоринг и финансы перенесены со сверкой по эталонам, снятым с живого MVP (141 и 257 случаев), — балл перенесённого клиента не может сдвинуться ни на единицу.",
+            "Документы шифруются AES-256-GCM; пароли — scrypt; токен сессии хранится только как SHA-256-хеш с TTL; пять ролей сотрудников с назначением по клиентам.",
+            "Релизная часть: деплой API, веб-клиента и CRM в Railway, пути публикации в сторы, проверка минимальной версии — чтобы старые установки не ходили в выключенный API.",
+          ],
+          stack: ["Go", "Flutter", "PostgreSQL", "Node.js", "React", "MongoDB", "Railway", "Docker"],
+        },
+        {
+          name: "BIart Support Bot", meta: "Один разработчик · 2026",
+          tagline: "Внутренний бот поддержки сотрудников в Telegram",
+          summary: "Отвечает на вопросы по работе в Bitrix24 и внутренней «Учётке» по базе знаний, а когда не может — передаёт диалог живому оператору, работая посредником в обе стороны.",
+          points: [
+            "RAG по базе знаний в Markdown: чанкинг, эмбеддинги Voyage AI, косинусная близость на numpy — один файл SQLite, без Postgres, без векторной базы, без Docker: нечего обслуживать.",
+            "Синтез ответов через Claude API, режимы по нарастающей: только релей → режим цитаты → полный ответ ИИ, то есть бот полезен ещё до покупки первого ключа.",
+            "Доступ по одобрению: новый сотрудник пишет боту, админам приходят кнопки «Доступ (МОП)» / «Доступ (методист)» / «Отклонить» — внутренняя база знаний не отдаётся неодобренному аккаунту. Роли: сотрудник / оператор / админ.",
+            "Дневной лимит токенов и вызовов с деградацией без отказа: при превышении бот отвечает цитатами из базы без обращения к модели и шлёт алерт админам; плюс антиспам по пользователю.",
+            "Работает без присмотра — systemd с Restart=always на Linux, Планировщик заданий на Windows; реальная база знаний в git не хранится, опубликованы только формат и синтетические примеры.",
+          ],
+          stack: ["Python", "aiogram 3", "SQLite", "эмбеддинги Voyage AI", "Claude API", "numpy", "pytest"],
+        },
+        {
+          name: "AITANYM — видео-пайплайн", meta: "Разработка и QA · 2026",
+          tagline: "Продакшн-система обучающих видеоуроков",
+          summary: "Инструментарий проекта AITANYM в BI Education, выпускающего видеоуроки для казахстанских школ.",
+          points: [
+            "Скрипты на Python + Manim для рендера анимированных обучающих видео.",
+            "Упрощённый многошаговый процесс продакшена, принятый всей командой.",
+            "QA сайта доставки контента: тест, отчёт, исправление.",
+          ],
+          stack: ["Python", "Manim", "REST API", "SQL"],
+        },
+        {
+          name: "Softly — учёт финансов", meta: "Один разработчик · 2026 · личный",
+          tagline: "Сервис на Go + PostgreSQL + устанавливаемое PWA",
+          summary: "Превращает банковские уведомления и выписки (Kaspi, Freedom, Halyk и другие) в аналитику по категориям. Включён как технический showcase.",
+          points: [
+            "Парсер произвольного текста уведомления: сумма, валюта, магазин, карта, остаток — понимает RU / KZ / транслит / EN, отсеивает одноразовые коды.",
+            "Импорт выписок (CSV / XLSX / PDF) с определением колонок по заголовку и эвристике; дедупликация между пушем и строкой выписки.",
+            "Движок правил, 20+ категорий под казахстанские сети; аналитика: динамика категории к прошлому месяцу, годовая динамика, прогноз к концу месяца, лимиты.",
+            "PWA с офлайн-режимом, IMAP-поллер, один self-hosted бинарник со встроенным веб-интерфейсом.",
+          ],
+          stack: ["Go", "PostgreSQL", "PWA", "Docker", "IMAP"],
+        },
+        {
+          name: "BIart — сайт школы", meta: "WordPress · 2026",
+          tagline: "Кастомная блочная тема WordPress по брендбуку",
+          summary: "Проектирую и строю публичный сайт BIart с нуля: авторская блочная тема WordPress на двух языках (RU / KZ), сделанная по брендбуку школы.",
+          points: [
+            "Кастомная блочная тема — только нативные блоки WordPress, self-hosted шрифты бренда, фирменная палитра, без конструкторов страниц.",
+            "Двуязычный сайт RU / KZ с генерируемым KZ-контентом и корректным hreflang.",
+            "Усиление безопасности и SEO: CSP и жёсткие заголовки, отключённый XML-RPC, структурированные данные (JSON-LD), Open Graph.",
+            "Собственная карусель фото и локальная разработка в Docker (wp-env) с постраничной сверкой с макетом.",
+            "Своя интеграция oEmbed для встраиваемого контента (Яндекс Карты) и стена отзывов, собранная из реальных карточек школы (2ГИС), а не из заглушек.",
+          ],
+          stack: ["WordPress", "PHP", "JavaScript", "Docker (wp-env)"],
+          links: [["Демо — kavdas.github.io/biart-demo", "https://kavdas.github.io/biart-demo/"]],
+        },
+        {
+          name: "Sift — self-hosted триаж логов", meta: "Один разработчик · 2026 · публичный",
+          tagline: "Статистическое обнаружение аномалий + AI-разбор инцидентов",
+          summary: "Портфолио-проект, построенный, чтобы показать системное администрирование и прикладной ИИ в одном инструменте: вычленяет шаблоны из сырых логов, ловит статистически необычное, коррелирует находки в инциденты и пишет разбор для дежурного. Сейчас также следит за собственным продакшн-сервисом этого портфолио — BIart Support Bot.",
+          points: [
+            "Онлайн-майнинг шаблонов по алгоритму Drain — миллионы строк логов схлопываются в десятки шаблонов, без обучающей выборки и регулярок.",
+            "Четыре независимых статистических детектора — новая сигнатура, всплеск объёма (нормированный по сервису), сдвиг доли ошибок и другие — каждый чистая читаемая функция.",
+            "Разбор инцидента пишут либо 16 эвристических плейбуков, либо LLM; содержимое логов всегда трактуется как недоверенный ввод (защита от prompt injection).",
+            "Desktop-режим с иконкой в трее и статусом на глаз; 267 тестов, ruff и mypy чистые, CI на GitHub Actions.",
+          ],
+          stack: ["Python", "FastAPI", "SQLAlchemy (async)", "SQLite", "Claude API", "pytest", "CI/CD"],
+          links: [["Код — github.com/Kavdas/sift", "https://github.com/Kavdas/sift"]],
+        },
+        {
+          name: "svidanie-astana", meta: "Разработчик · 2026 · коммерческий",
+          tagline: "Сайт бронирования свиданий в панорамном куполе",
+          summary: "Онлайн-бронирование свиданий, дней рождения и предложений руки и сердца в Астане: клиент выбирает пакет и слот и вносит предоплату 50 % через Kaspi, а организатор ведёт заказы в админке, а не в переписке.",
+          points: [
+            "Проверка свободных слотов в реальном времени с учётом длительности пакета и времени на подготовку помещения; бронирование без регистрации.",
+            "Админка на две роли (администратор / менеджер), в том числе кабинет менеджера: во время звонка видно свободное время и можно оформить бронь за клиента; сотрудники добавляются и удаляются из самой панели.",
+            "Права разведены в базе через Row Level Security, а не скрытыми кнопками; аутентификация — Supabase Auth.",
+            "Уведомления о заявках и оплатах в Telegram; модуль платежей честно оставлен заготовкой — у Kaspi для физлиц нет автоматического подтверждения платежа.",
+            "Раздельный хостинг: статический фронтенд на Vercel проксирует /api/* на NestJS-бэкенд в докере на Railway.",
+          ],
+          stack: ["NestJS", "TypeScript", "Supabase (PostgreSQL)", "Vanilla JS", "Vercel", "Railway"],
+          links: [["Код — github.com/Kavdas/svidanie-astana", "https://github.com/Kavdas/svidanie-astana"]],
+        },
+        {
+          name: "«Второй мозг» — Telegram-бот", meta: "Один разработчик · 2026 · личный",
+          tagline: "Раскладывает присланное по хранилищу Obsidian",
+          summary: "Кидаете ему ссылку, мысль, фото или голосовое — он записывает результат в нужную папку базы знаний в Markdown: источники, концепции, сущности, журналы проектов, задачи со сроком. Не свалка в одну папку, а разбор.",
+          points: [
+            "В ядре — только стандартная библиотека Python; единственная необязательная зависимость — faster-whisper, поэтому голосовые расшифровываются локально и в облако ничего не уходит.",
+            "Маршрутизация по смыслу: ссылка становится заметкой-источником с заголовком страницы, упоминание проекта дописывается в его «Журнал» (узнаётся по алиасам карточки, с падежными окончаниями), задача со сроком уходит в папку задач, в Google Календарь и в напоминание в Telegram.",
+            "Исправили сообщение в Telegram — бот правит то, что уже записал: заметку, задачу, событие в календаре, — а не сохраняет второй раз.",
+            "Бытовые и учебные циклы на том же хранилище: список покупок с кнопкой на каждый продукт и галочками в Obsidian, повторяющиеся занятия, которые сами переносятся на следующий день при пропуске, вечерняя сводка по замолчавшим направлениям.",
+          ],
+          stack: ["Python (stdlib)", "Telegram Bot API", "faster-whisper", "Obsidian / Markdown", "Google Calendar API", "systemd"],
+        },
+        {
+          name: "QCSF — официальный сайт", meta: "Frontend-стажёр · 2024–2025",
+          tagline: "Сайт федерации киберспорта Казахстана на WordPress",
+          summary: "Две стажировки по поддержке и модернизации публичного сайта федерации — он на WordPress, а не на статическом HTML.",
+          points: [
+            "Работа внутри темы WordPress: файлы шаблонов, кастомные CSS / JS, адаптивные правки.",
+            "Сборка страниц и контент — меню, медиа, вёрстка блоков.",
+            "Переработка структуры информации и обновление визуального оформления.",
+            "Правки PHP-шаблонов и настройка плагинов.",
+          ],
+          stack: ["WordPress", "PHP", "HTML", "CSS", "JavaScript"],
+        },
+      ],
+    },
+    skills: {
+      eyebrow: "Навыки",
+      h2: "Компетенции",
+      groups: [
+        ["Системное администрирование", ["Windows Server", "Active Directory", "Групповые политики (GPO)", "Linux", "TCP/IP", "Сетевое оборудование", "Резервное копирование", "Мониторинг и логирование", "Техническая документация"]],
+        ["Бизнес-системы и CRM", ["Bitrix24 — администрирование CRM", "Карточки сделок, воронки и правила стадий", "Внутренние системы продаж / учёта", "Требования и ТЗ", "Работа с подрядчиком и приёмка", "Поддержка и онбординг пользователей", "Документация процессов"]],
+        ["Backend и ИИ", ["Python", "Go", "FastAPI", "Flask", "REST API", "RAG", "Эмбеддинги (Voyage AI)", "Claude API", "aiogram 3", "Node.js", "NestJS"]],
+        ["Данные", ["PostgreSQL", "SQLite", "MongoDB", "SQLAlchemy (async)", "Alembic", "Row Level Security"]],
+        ["Frontend и CMS", ["HTML", "CSS", "JavaScript", "TypeScript", "Flutter (Dart)", "WordPress", "PHP", "PWA"]],
+        ["DevOps и инструменты", ["Docker", "Docker Compose", "Git", "Linux CLI", "systemd", "Railway", "pytest", "CI/CD (GitHub Actions)", "DBeaver", "Postman"]],
+        ["Безопасность", ["Сетевая безопасность", "Анализ вредоносного ПО", "Обнаружение угроз", "Безопасное программирование", "Логирование и мониторинг"]],
+      ],
+    },
+    education: {
+      eyebrow: "Образование",
+      h2: "Образование",
+      items: [
+        {
+          school: "Astana IT University", degree: "Бакалавр — кибербезопасность", place: "Астана, Казахстан",
+          period: "Сент. 2022 – июнь 2025",
+          detail: "Основные дисциплины: сетевая безопасность, операционные системы (Linux), базы данных, компьютерные сети, безопасное программирование, анализ вредоносного ПО, веб-технологии.",
+        },
+      ],
+    },
+    reference: {
+      eyebrow: "Рекомендация",
+      h2: "Из письма BI Education",
+      quote: "К концу стажировки Нурдаулет стал незаменимым и во многом ключевым членом команды.",
+      sub: "В письме также отмечено, что он был «одним из самых стабильных источников новых идей в команде», быстро осваивал новые инструменты и задачи, а его вклад охватывал разработку, QA, маркетинг и медиа.",
+      by: [
+        ["Гульнара Танбаева", "Ментор проекта AITANYM — BI Education"],
+        ["Ильяс Сартаев", "CTO, BI Education"],
+      ],
+      note: "Полное рекомендательное письмо (BI Education, август 2026) — по запросу.",
+    },
+    strengths: {
+      eyebrow: "Как я работаю",
+      h2: "Сильные стороны",
+      items: [
+        "Очень инициативен — неоднократно был инициатором новых идей (отмечено в рекомендации BI Education).",
+        "Быстро обучаюсь; легко адаптируюсь к новым инструментам и задачам.",
+        "Развитое аналитическое мышление и навыки решения задач.",
+        "Эффективен как самостоятельно, так и в команде.",
+        "Ответственный и дисциплинированный, стабильно высокое качество работы.",
+      ],
+      langTitle: "Языки",
+      langs: [["Английский", "B2 · Upper-Intermediate"], ["Русский", "Родной / свободно"], ["Казахский", "Родной"]],
+    },
+    contact: {
+      eyebrow: "Контакты",
+      h2: "Связаться",
+      lead: "Астана, Казахстан. Открыт к позициям System Engineer, системного администратора и backend / AI.",
+      links: [
+        ["Email", "nurdaulet.sadvakas@gmail.com", "mailto:nurdaulet.sadvakas@gmail.com"],
+        ["Телефон", "+7 776 544 95 08", "tel:+77765449508"],
+        ["GitHub", "github.com/Kavdas", "https://github.com/Kavdas"],
+        ["LinkedIn", "linkedin.com/in/nurdaulet-sadvakas", "https://www.linkedin.com/in/nurdaulet-sadvakas-21a6902b0/"],
+        ["Проекты", "что работает прямо сейчас", "index.html"],
+      ],
+      foot: "Нажмите Ctrl/Cmd + P, чтобы получить резюме на одну страницу.",
+    },
+  },
+};
+
+/* ================================================================
+   RENDER
+   ================================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  return n;
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let lang = "en";
+
+function render() {
+  const d = C[lang];
+  document.documentElement.lang = lang;
+
+  /* rail badge */
+  $("#b-name").textContent = d.brand.name;
+  $("#b-kicker").textContent = d.dir;
+  $("#b-role").textContent = d.brand.role;
+  $("#b-status").textContent = d.brand.status;
+  $("#b-meta").innerHTML = d.brand.meta.map(([, v]) => esc(v)).join(" · ");
+
+  /* rail nav */
+  $("#railnav").innerHTML = d.nav
+    .map(([id, label]) => `<a href="#${id}" data-nav="${id}">${esc(label)}</a>`)
+    .join("");
+
+  /* lang buttons */
+  document.querySelectorAll("[data-lang]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+
+  /* main */
+  const m = $("#main");
+  m.innerHTML = "";
+  m.append(
+    sectionSummary(d.summary),
+    sectionFocus(d.focus),
+    sectionExperience(d.experience),
+    sectionProjects(d.projects),
+    sectionSkills(d.skills),
+    sectionEducation(d.education),
+    sectionReference(d.reference),
+    sectionStrengths(d.strengths),
+    sectionContact(d.contact),
+  );
+
+  wireObservers();
+}
+
+function shell(id, eyebrow, headHTML) {
+  const s = el("section", "section reveal");
+  s.id = id;
+  s.append(el("p", "eyebrow", esc(eyebrow)));
+  if (headHTML) s.append(el("div", "section__head", headHTML));
+  return s;
+}
+
+function sectionSummary(x) {
+  const s = el("section", "section reveal hero");
+  s.id = "summary";
+  s.append(el("p", "eyebrow", esc(x.eyebrow)));
+  s.append(el("h1", null, `${esc(x.h1[0])}<span class="accent">${esc(x.h1[1])}</span>${esc(x.h1[2])}`));
+  const body = el("div", "hero__body");
+  x.body.forEach((p) => body.append(el("p", null, esc(p))));
+  s.append(body);
+  const tags = el("div", "taglist");
+  x.tags.forEach((t) => tags.append(el("span", "chip", esc(t))));
+  s.append(tags);
+  return s;
+}
+
+function sectionFocus(x) {
+  const s = shell("focus", x.eyebrow, `<h2>${esc(x.h2)}</h2><p>${esc(x.lead)}</p>`);
+  const cols = el("div", "cols");
+  x.cols.forEach(([title, items]) => {
+    const c = el("div", "card");
+    c.append(el("h3", null, esc(title)));
+    const ul = el("ul");
+    items.forEach((i) => ul.append(el("li", null, esc(i))));
+    c.append(ul);
+    cols.append(c);
+  });
+  s.append(cols);
+  return s;
+}
+
+function sectionExperience(x) {
+  const s = shell("experience", x.eyebrow, `<h2>${esc(x.h2)}</h2>`);
+  const t = el("div", "timeline");
+  x.jobs.forEach((j) => {
+    const row = el("div", "job");
+    const period = el("div", "job__period", esc(j.period) + (j.now ? `<span class="now">${esc(j.now)}</span>` : ""));
+    const main = el("div");
+    main.append(el("div", "job__org", esc(j.org)));
+    main.append(el("div", "job__role", esc(j.role)));
+    main.append(el("div", "job__place", esc(j.place)));
+    const ul = el("ul");
+    j.bullets.forEach((b) => ul.append(el("li", null, esc(b))));
+    main.append(ul);
+    row.append(period, main);
+    t.append(row);
+  });
+  s.append(t);
+  return s;
+}
+
+function sectionProjects(x) {
+  const s = shell("projects", x.eyebrow, `<h2>${esc(x.h2)}</h2><p>${esc(x.lead)}</p>`);
+  const wrap = el("div", "projects");
+  x.items.forEach((p) => {
+    const c = el("article", "project");
+    c.append(el("div", "project__head",
+      `<span class="project__name">${esc(p.name)}</span><span class="project__meta">${esc(p.meta)}</span>`));
+    c.append(el("div", "project__tagline", esc(p.tagline)));
+    c.append(el("p", "project__summary", esc(p.summary)));
+    const ul = el("ul");
+    p.points.forEach((pt) => ul.append(el("li", null, esc(pt))));
+    c.append(ul);
+    const st = el("div", "stack");
+    p.stack.forEach((t) => st.append(el("span", null, esc(t))));
+    c.append(st);
+    if (p.links && p.links.length) {
+      const lk = el("div", "project__links");
+      p.links.forEach(([label, href]) => {
+        const a = el("a", null, esc(label) + " ↗");
+        a.href = href; a.target = "_blank"; a.rel = "noopener";
+        lk.append(a);
+      });
+      c.append(lk);
+    }
+    wrap.append(c);
+  });
+  s.append(wrap);
+  return s;
+}
+
+function sectionSkills(x) {
+  const s = shell("skills", x.eyebrow, `<h2>${esc(x.h2)}</h2>`);
+  const g = el("div", "skills");
+  x.groups.forEach(([title, items]) => {
+    const grp = el("div", "skillgroup");
+    grp.append(el("h3", null, esc(title)));
+    const box = el("div", "items");
+    items.forEach((i) => box.append(el("span", null, esc(i))));
+    grp.append(box);
+    g.append(grp);
+  });
+  s.append(g);
+  return s;
+}
+
+function sectionEducation(x) {
+  const s = shell("education", x.eyebrow, `<h2>${esc(x.h2)}</h2>`);
+  const t = el("div", "timeline");
+  x.items.forEach((i) => {
+    const row = el("div", "job");
+    row.append(el("div", "job__period", esc(i.period)));
+    const main = el("div");
+    main.append(el("div", "job__org", esc(i.school)));
+    main.append(el("div", "job__role", esc(i.degree)));
+    main.append(el("div", "job__place", esc(i.place)));
+    main.append(el("p", null, `<span style="font-size:.94rem;color:var(--ink-soft)">${esc(i.detail)}</span>`));
+    row.append(main);
+    t.append(row);
+  });
+  s.append(t);
+  return s;
+}
+
+function sectionReference(x) {
+  const s = shell("reference", x.eyebrow, `<h2>${esc(x.h2)}</h2>`);
+  const fig = el("figure", "quote");
+  fig.append(el("p", null, "“" + esc(x.quote) + "”"));
+  fig.append(el("p", "sub", esc(x.sub)));
+  fig.append(el("footer", null, x.by.map(([n, r]) => `<b>${esc(n)}</b> — ${esc(r)}`).join("<br />")));
+  s.append(fig);
+  s.append(el("p", "refnote", esc(x.note)));
+  return s;
+}
+
+function sectionStrengths(x) {
+  const s = shell("strengths", x.eyebrow, `<h2>${esc(x.h2)}</h2>`);
+  const grid = el("div", "stack-two");
+  const ul = el("ul", "strengths");
+  x.items.forEach((i) => ul.append(el("li", null, esc(i))));
+  const right = el("div");
+  right.append(el("h3", null, `<span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)">${esc(x.langTitle)}</span>`));
+  const langs = el("div", "langs");
+  langs.style.marginTop = "0.7rem";
+  x.langs.forEach(([l, lv]) => langs.append(el("div", "langrow", `<b>${esc(l)}</b><span>${esc(lv)}</span>`)));
+  right.append(langs);
+  grid.append(ul, right);
+  s.append(grid);
+  return s;
+}
+
+function sectionContact(x) {
+  const s = shell("contact", x.eyebrow, `<h2>${esc(x.h2)}</h2><p>${esc(x.lead)}</p>`);
+  const grid = el("div", "contact-grid");
+  x.links.forEach(([k, v, href]) => {
+    const ext = /^https?:/.test(href);
+    const a = el("a", "contact-card");
+    a.href = href;
+    if (ext) { a.target = "_blank"; a.rel = "noopener"; }
+    a.innerHTML = `<span class="k">${esc(k)}</span><span class="v">${esc(v)}</span>`;
+    grid.append(a);
+  });
+  s.append(grid);
+  s.append(el("p", "footnote", esc(x.foot)));
+  return s;
+}
+
+/* ================================================================
+   OBSERVERS — reveal on scroll + active nav link
+   ================================================================ */
+let revealIO, navIO;
+function wireObservers() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (revealIO) revealIO.disconnect();
+  if (reduce) {
+    document.querySelectorAll(".reveal").forEach((n) => n.classList.add("in"));
+  } else {
+    revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach((n) => revealIO.observe(n));
+  }
+
+  if (navIO) navIO.disconnect();
+  const links = new Map([...document.querySelectorAll("[data-nav]")].map((a) => [a.dataset.nav, a]));
+  navIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach((a) => a.classList.remove("active"));
+        const a = links.get(e.target.id);
+        if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main .section").forEach((s) => navIO.observe(s));
+}
+
+/* ================================================================
+   CONTROLS
+   ================================================================ */
+document.querySelectorAll("[data-lang]").forEach((b) => {
+  b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("cv-lang", lang); } catch (e) {}
+    render();
+  });
+});
+
+const themeToggle = $("#theme-toggle");
+function applyTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+}
+themeToggle.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let next;
+  if (!cur) next = sysDark ? "light" : "dark";
+  else if (cur === "dark") next = "light";
+  else next = "dark";
+  applyTheme(next);
+  try { localStorage.setItem("cv-theme", next); } catch (e) {}
+});
+
+/* ================================================================
+   INIT
+   ================================================================ */
+try {
+  const savedLang = localStorage.getItem("cv-lang");
+  if (savedLang === "en" || savedLang === "ru") lang = savedLang;
+  const savedTheme = localStorage.getItem("cv-theme");
+  if (savedTheme) applyTheme(savedTheme);
+} catch (e) {}
+
+/* ?lang=ru / ?lang=en and ?theme=light|dark win over saved prefs — lets a shared link open in the right language */
+try {
+  const qs = new URLSearchParams(location.search);
+  const qlang = qs.get("lang");
+  if (qlang === "en" || qlang === "ru") lang = qlang;
+  const qtheme = qs.get("theme");
+  if (qtheme === "light" || qtheme === "dark") applyTheme(qtheme);
+} catch (e) {}
+
+render();
+</script>
