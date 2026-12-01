@@ -348,6 +348,112 @@
     .caret { animation: none; }
     .meter i, .spark i, .dot { transition: none; }
   }
+  /* ---------------- motion ---------------- */
+  .fx { --ease: cubic-bezier(.16, .84, .3, 1); }
+
+  /* screen entrance: parts arrive in order, panel arrives with depth */
+  .fx .screen [data-anim] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s var(--ease), transform 0.65s var(--ease);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+  .fx .screen[data-on="1"] [data-anim] { opacity: 1; transform: none; }
+  .fx .screen .panel[data-anim] {
+    transform: perspective(1100px) rotateY(-5deg) translate3d(26px, 10px, -40px);
+    transform-origin: left center;
+  }
+  .fx .screen[data-on="1"] .panel[data-anim] { transform: perspective(1100px) rotateY(0) translate3d(0, 0, 0); }
+
+  /* headline: words rise out of focus */
+  .w { display: inline-block; }
+  .fx .screen h1 .w, .fx .screen h2 .w {
+    opacity: 0;
+    transform: translateY(0.42em) rotate(1.2deg);
+    filter: blur(7px);
+    transition: opacity 0.5s var(--ease), transform 0.72s var(--ease), filter 0.5s var(--ease);
+    transition-delay: calc(var(--i, 0) * 38ms + 60ms);
+  }
+  .fx .screen[data-on="1"] h1 .w, .fx .screen[data-on="1"] h2 .w {
+    opacity: 1; transform: none; filter: none;
+  }
+
+  /* panels follow the pointer a little, so the evidence feels like an object */
+  .panel { transform-style: preserve-3d; }
+  .fx .frame, .fx .demo, .fx figure.diagram {
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    transform:
+      perspective(1200px)
+      rotateX(calc(var(--py, 0) * -2.6deg))
+      rotateY(calc(var(--px, 0) * 3.4deg))
+      translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 4px), 0);
+  }
+  .fx .frame { box-shadow: 0 18px 40px -34px rgba(8, 25, 35, 0.75); }
+  .fx .panel:hover .frame { box-shadow: 0 34px 60px -38px rgba(8, 25, 35, 0.8); }
+
+  /* a running service has a pulse; a paused one does not */
+  @keyframes beat {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); }
+    70% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--live) 0%, transparent); }
+  }
+  .fx .dot--live { animation: beat 2.8s ease-out infinite; }
+  .fx .rail a:nth-child(3) .dot--live { animation-delay: 0.2s; }
+  .fx .rail a:nth-child(4) .dot--live { animation-delay: 0.6s; }
+  .fx .rail a:nth-child(5) .dot--live { animation-delay: 1s; }
+  .fx .rail a:nth-child(6) .dot--live { animation-delay: 1.4s; }
+  .fx .rail a:nth-child(7) .dot--live { animation-delay: 1.8s; }
+  .fx .rail a:nth-child(9) .dot--live { animation-delay: 2.2s; }
+
+  /* the rail marker slides between services instead of blinking from one to the next */
+  .rail { position: fixed; }
+  .rail__mark {
+    position: absolute; left: 0.55rem; right: 0.55rem; height: 30px; border-radius: 7px;
+    background: var(--card); z-index: -1; opacity: 0;
+    transition: transform 0.42s var(--ease), opacity 0.3s ease;
+  }
+  .fx .rail a[aria-current="true"] { background: transparent; }
+
+  /* board rows arrive one after another */
+  .fx .screen[data-on="1"] .board tbody tr { animation: row 0.5s var(--ease) both; }
+  .fx .screen[data-on="1"] .board tbody tr:nth-child(n) { animation-delay: calc(var(--r, 0) * 55ms + 120ms); }
+  @keyframes row { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* evidence tabs: the new view comes forward */
+  @keyframes viewin { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+  .fx .view[data-on="1"] { animation: viewin 0.42s var(--ease) both; }
+
+  /* how far through the services you are */
+  .progress {
+    position: fixed; top: 52px; left: var(--rail); right: 0; height: 2px; z-index: 35;
+    background: transparent; pointer-events: none;
+  }
+  .progress i {
+    display: block; height: 100%; width: 0; background: var(--signal);
+    transition: width 0.25s linear;
+  }
+
+  /* the six services, breathing, behind the opening screen */
+  .field {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none; opacity: 0;
+    transition: opacity 1.2s ease 0.3s;
+    -webkit-mask-image: linear-gradient(100deg, transparent 4%, rgba(0,0,0,.55) 38%, #000 70%);
+    mask-image: linear-gradient(100deg, transparent 4%, rgba(0,0,0,.55) 38%, #000 70%);
+  }
+  .fx .screen[data-on="1"] .field { opacity: 1; }
+  #intro { position: relative; }
+  #intro .intro__grid { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx .screen [data-anim],
+    .fx .screen h1 .w, .fx .screen h2 .w { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+    .fx .frame, .fx .demo, .fx figure.diagram { transform: none !important; transition: none !important; }
+    .fx .dot--live { animation: none !important; }
+    .fx .screen[data-on="1"] .board tbody tr, .fx .view[data-on="1"] { animation: none !important; }
+    .rail__mark { transition: none !important; }
+    .field { display: none; }
+  }
+
   :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 1rem; top: 0.6rem; z-index: 60; background: var(--ink); color: var(--paper); padding: 0.4rem 0.7rem; border-radius: 6px; }
@@ -367,7 +473,10 @@
   </div>
 </header>
 
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
 <nav class="rail" aria-label="Services">
+  <span class="rail__mark" id="rail-mark" aria-hidden="true"></span>
   <div class="rail__head" data-t="rail.head">Services and work</div>
   <a href="#intro" data-nav="intro"><span class="dot"></span><span data-t="nav.intro">Start</span><small>00</small></a>
   <a href="#board" data-nav="board"><span class="dot"></span><span data-t="nav.board">Status board</span><small>01</small></a>
@@ -387,6 +496,7 @@
 
   <!-- 00 ───────────────────────── intro -->
   <section class="screen" id="intro" data-state="">
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
     <div class="intro__grid">
       <div>
         <h1 data-t="intro.h1">Six services are running right now. I keep all of them alive.</h1>
@@ -1296,6 +1406,7 @@ function applyLang() {
   });
   buildSliders();
   buildAsks();
+  if (typeof splitTitles === "function") splitTitles();
   stripWrite(current, true);
 }
 
@@ -1321,21 +1432,55 @@ const io = new IntersectionObserver((entries) => {
     const id = e.target.id;
     if (id === current) return;
     current = id;
+    e.target.dataset.on = "1";
     railLinks.forEach((a, k) => a.setAttribute("aria-current", String(k === id)));
+    moveMark();
     stripWrite(id);
+    if (id === "intro") { countUp(); startField(); } else { stopField(); }
     if (id === "sift") primeSpark();
   });
 }, { root: window.matchMedia("(max-width: 900px)").matches ? null : deck, threshold: 0.55 });
 screens.forEach((s) => io.observe(s));
 
+/* a screen reveals as soon as any part of it is on screen. Checked against the real
+   box on every scroll rather than observed, so a jump past a screen still reveals it
+   and nothing is left invisible behind the reader. */
+function revealVisible() {
+  const onDeck = getComputedStyle(deck).position === "fixed";
+  const box = onDeck ? deck.getBoundingClientRect() : { top: 0, height: window.innerHeight };
+  const h = onDeck ? box.height : window.innerHeight;
+  screens.forEach((el) => {
+    if (el.dataset.on === "1") return;
+    const r = el.getBoundingClientRect();
+    if (r.top - box.top < h * 0.92 && r.bottom - box.top > h * 0.08) el.dataset.on = "1";
+  });
+}
+
+function goTo(el, behavior) {
+  if (!el) return;
+  if (getComputedStyle(deck).position === "fixed") deck.scrollTo({ top: el.offsetTop, behavior: behavior || "smooth" });
+  else el.scrollIntoView({ block: "start", behavior: behavior || "smooth" });
+}
+
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input, textarea")) return;
   const i = screens.findIndex((s) => s.id === current);
   if (e.key === "ArrowDown" || e.key === "PageDown") {
-    if (i < screens.length - 1) { e.preventDefault(); screens[i + 1].scrollIntoView({ block: "start" }); }
+    if (i < screens.length - 1) { e.preventDefault(); goTo(screens[i + 1]); }
   } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-    if (i > 0) { e.preventDefault(); screens[i - 1].scrollIntoView({ block: "start" }); }
+    if (i > 0) { e.preventDefault(); goTo(screens[i - 1]); }
   }
+});
+
+/* the index moves the deck itself, so snapping stays in one place */
+document.querySelectorAll("[data-nav]").forEach((a) => {
+  a.addEventListener("click", (e) => {
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    goTo(el);
+    history.replaceState(null, "", a.getAttribute("href"));
+  });
 });
 
 /* =====================================================================
@@ -1628,18 +1773,194 @@ try {
   if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
 } catch (e) {}
 
+/* =====================================================================
+   motion
+   ===================================================================== */
+if (!reduce) document.documentElement.classList.add("fx");
+
+/* words of a headline animate one after another */
+function splitTitles() {
+  document.querySelectorAll(".screen h1, .screen h2").forEach((el) => {
+    if (el.querySelector(".w")) return;
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words
+      .map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`)
+      .join(" ");
+  });
+}
+function esc(t) { return t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+/* everything that is not the headline arrives in reading order */
+function markAnim() {
+  document.querySelectorAll(".screen").forEach((sc) => {
+    const parts = sc.querySelectorAll(
+      ".kicker, .lede, .facts li, .part, .stack, .links, .panel, .board, .cols > div, .work article, .contact, .count div, .hint, .screen > .split > div > p"
+    );
+    let i = 0;
+    parts.forEach((el) => {
+      el.setAttribute("data-anim", "");
+      el.style.setProperty("--d", 90 + i * 55);
+      i++;
+    });
+    sc.querySelectorAll(".board tbody tr").forEach((tr, r) => tr.style.setProperty("--r", r));
+  });
+}
+
+/* the marker that follows the current service in the index */
+const mark = document.getElementById("rail-mark");
+function moveMark() {
+  const a = railLinks.get(current);
+  if (!a || !mark) return;
+  const rail = a.parentElement;
+  mark.style.transform = `translateY(${a.offsetTop - rail.scrollTop}px)`;
+  mark.style.height = `${a.offsetHeight}px`;
+  mark.style.opacity = "1";
+}
+
+/* the three opening numbers count up once */
+let counted = false;
+function countUp() {
+  if (counted || reduce) return;
+  counted = true;
+  document.querySelectorAll(".count b").forEach((el) => {
+    const target = parseFloat(el.textContent);
+    const dec = el.textContent.includes(".") ? 1 : 0;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / 900);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+/* six lanes behind the opening screen — one per running service */
+const LANES = ["aipater", "biart-support-bot", "sift", "bitrix24", "svidanie-astana", "second-brain"];
+let fieldRAF = null, fieldState = null;
+function startField() {
+  const cv = document.getElementById("field");
+  if (!cv || reduce || fieldRAF) return;
+  const ctx = cv.getContext("2d");
+  if (!fieldState) {
+    fieldState = LANES.map((name, i) => ({
+      name, phase: Math.random() * 10, speed: 0.22 + i * 0.035,
+      spike: 0, next: 1.5 + Math.random() * 7
+    }));
+  }
+  let w = 0, h = 0, t0 = performance.now(), last = t0;
+  const fit = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  fit();
+  window.addEventListener("resize", fit, { passive: true });
+
+  const css = getComputedStyle(document.documentElement);
+  const steel = css.getPropertyValue("--steel").trim() || "#5e7284";
+  const signal = css.getPropertyValue("--signal").trim() || "#0b6f8c";
+
+  const draw = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, w, h);
+    const top = h * 0.16, gap = (h * 0.68) / (LANES.length - 1);
+
+    fieldState.forEach((lane, i) => {
+      lane.next -= dt;
+      if (lane.next <= 0) { lane.spike = 1; lane.next = 4 + Math.random() * 9; }
+      lane.spike = Math.max(0, lane.spike - dt * 0.75);
+
+      const y = top + i * gap;
+      const amp = 7 + lane.spike * 26;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 6) {
+        const u = x / w;
+        const v =
+          Math.sin(u * 7 + t * lane.speed + lane.phase) * 0.6 +
+          Math.sin(u * 17 - t * lane.speed * 1.7 + lane.phase * 2) * 0.3 +
+          Math.sin(u * 31 + t * lane.speed * 0.6) * 0.1;
+        const peak = Math.exp(-Math.pow((u - 0.72) * 7, 2)) * lane.spike * 22;
+        const yy = y - v * amp - peak;
+        x === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+      }
+      ctx.lineWidth = 1.25 + lane.spike * 1.1;
+      ctx.strokeStyle = lane.spike > 0.15 ? signal : steel;
+      ctx.globalAlpha = 0.26 + lane.spike * 0.5;
+      ctx.shadowBlur = lane.spike * 14;
+      ctx.shadowColor = signal;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.globalAlpha = 0.38 + lane.spike * 0.45;
+      ctx.fillStyle = lane.spike > 0.15 ? signal : steel;
+      ctx.font = "10px ui-monospace, monospace";
+      ctx.fillText(lane.name, w - 150, y - 12);
+    });
+    ctx.globalAlpha = 1;
+    fieldRAF = requestAnimationFrame(draw);
+  };
+  fieldRAF = requestAnimationFrame(draw);
+}
+function stopField() {
+  if (fieldRAF) { cancelAnimationFrame(fieldRAF); fieldRAF = null; }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopField();
+  else if (current === "intro") startField();
+});
+
+/* the evidence panel leans towards the pointer */
+if (!reduce && window.matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".panel").forEach((panel) => {
+    panel.addEventListener("pointermove", (e) => {
+      const r = panel.getBoundingClientRect();
+      panel.querySelectorAll(".frame, .demo, figure.diagram").forEach((el) => {
+        el.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        el.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+    });
+    panel.addEventListener("pointerleave", () => {
+      panel.querySelectorAll(".frame, .demo, figure.diagram").forEach((el) => {
+        el.style.setProperty("--px", 0); el.style.setProperty("--py", 0);
+      });
+    });
+  });
+}
+
+/* how far through the page you are */
+const bar = document.getElementById("progress-bar");
+function activeScroller() {
+  return getComputedStyle(deck).position === "fixed" ? deck : document.scrollingElement;
+}
+function progress() {
+  revealVisible();
+  const sc = activeScroller();
+  const max = sc.scrollHeight - sc.clientHeight;
+  bar.style.width = `${max > 0 ? Math.min(100, (sc.scrollTop / max) * 100) : 0}%`;
+}
+deck.addEventListener("scroll", progress, { passive: true });
+window.addEventListener("scroll", progress, { passive: true });
+window.addEventListener("resize", () => { progress(); moveMark(); }, { passive: true });
+
 applyLang();
+markAnim();
+splitTitles();
 primeSpark();
+progress();
 if (location.hash) {
   const target = document.querySelector(location.hash);
-  if (target) {
-    const prev = deck.style.scrollBehavior;
-    deck.style.scrollBehavior = "auto";
-    target.scrollIntoView({ block: "start" });
-    deck.style.scrollBehavior = prev;
-  }
+  if (target) goTo(target, "auto");
 }
 railLinks.get("intro").setAttribute("aria-current", "true");
+document.getElementById("intro").dataset.on = "1";
+moveMark();
+countUp();
+startField();
 stripWrite("intro", true);
 </script>
 </body>
