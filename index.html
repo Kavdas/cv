@@ -407,7 +407,7 @@
   /* the rail marker slides between services instead of blinking from one to the next */
   .rail { position: fixed; }
   .rail__mark {
-    position: absolute; left: 0.55rem; right: 0.55rem; height: 30px; border-radius: 7px;
+    position: absolute; top: 0; left: 0.55rem; right: 0.55rem; height: 30px; border-radius: 7px;
     background: var(--card); z-index: -1; opacity: 0;
     transition: transform 0.42s var(--ease), opacity 0.3s ease;
   }
@@ -1811,8 +1811,7 @@ const mark = document.getElementById("rail-mark");
 function moveMark() {
   const a = railLinks.get(current);
   if (!a || !mark) return;
-  const rail = a.parentElement;
-  mark.style.transform = `translateY(${a.offsetTop - rail.scrollTop}px)`;
+  mark.style.transform = `translateY(${a.offsetTop}px)`;
   mark.style.height = `${a.offsetHeight}px`;
   mark.style.opacity = "1";
 }
