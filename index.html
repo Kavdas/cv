@@ -91,6 +91,7 @@
   .pill:hover { border-color: var(--signal); color: var(--signal); }
   .pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .pill--link { text-decoration: none; }
+  .pill--icon { line-height: 1; padding: 0.26rem 0.52rem; }
 
   /* ---------------- rail ---------------- */
   .rail {
@@ -469,6 +470,7 @@
   <div class="top__tools">
     <button class="pill" type="button" data-lang="en" aria-pressed="true">EN</button>
     <button class="pill" type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button class="pill pill--icon" type="button" id="theme-toggle" aria-label="Colour theme" title="Colour theme">◐</button>
     <a class="pill pill--link" href="cv.html" data-t="top.cv">CV document</a>
   </div>
 </header>
@@ -1388,6 +1390,37 @@ except Exception as e:
 };
 
 /* =====================================================================
+   theme — one stored choice, shared with cv.html
+   ===================================================================== */
+const themeToggle = document.getElementById("theme-toggle");
+/* declared here because applyTheme runs during init, before the motion section */
+let fieldRAF = null, fieldState = null;
+
+function applyTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  restartField();
+}
+
+themeToggle.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let next;
+  if (!cur) next = sysDark ? "light" : "dark";
+  else if (cur === "dark") next = "light";
+  else next = "dark";
+  applyTheme(next);
+  try { localStorage.setItem("cv-theme", next); } catch (e) {}
+});
+
+/* the lanes take their colours from the theme, so they are redrawn with it */
+function restartField() {
+  if (!fieldRAF) return;
+  stopField();
+  startField();
+}
+
+/* =====================================================================
    language
    ===================================================================== */
 const EN = new Map();
@@ -1404,6 +1437,9 @@ function applyLang() {
   document.querySelectorAll("[data-lang]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   });
+  const themeLabel = lang === "ru" ? "Тема оформления" : "Colour theme";
+  themeToggle.setAttribute("aria-label", themeLabel);
+  themeToggle.setAttribute("title", themeLabel);
   buildSliders();
   buildAsks();
   if (typeof splitTitles === "function") splitTitles();
@@ -1766,11 +1802,13 @@ if (runBtn) runBtn.addEventListener("click", runSpark);
 try {
   const saved = localStorage.getItem("ns-lang");
   if (saved === "en" || saved === "ru") lang = saved;
+  const savedTheme = localStorage.getItem("cv-theme");
+  if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
   const qs = new URLSearchParams(location.search);
   const q = qs.get("lang");
   if (q === "en" || q === "ru") lang = q;
   const th = qs.get("theme");
-  if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+  if (th === "light" || th === "dark") applyTheme(th);
 } catch (e) {}
 
 /* =====================================================================
@@ -1837,7 +1875,6 @@ function countUp() {
 
 /* six lanes behind the opening screen — one per running service */
 const LANES = ["aipater", "biart-support-bot", "sift", "bitrix24", "svidanie-astana", "second-brain"];
-let fieldRAF = null, fieldState = null;
 function startField() {
   const cv = document.getElementById("field");
   if (!cv || reduce || fieldRAF) return;
