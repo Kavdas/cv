@@ -576,7 +576,7 @@
               <img src="media/aipater-crm.webp" alt="AIPATER CRM: installment calculator with financing amount, monthly payment and schedule" loading="lazy" width="1280" height="800" />
             </div>
             <div class="frame frame--phone">
-              <img src="media/aipater-mobile.webp" alt="AIPATER client app: home screen directing to scoring" loading="lazy" width="504" height="952" />
+              <img src="media/aipater-mobile.webp" alt="AIPATER client app: the assistant screen, with the client's score, document count and the limits it works within" loading="lazy" width="560" height="1177" />
             </div>
           </div>
           <p class="codemeta" style="margin-top:.5rem" data-t="aipater.shotnote">Local captures against an isolated database with synthetic data.</p>
@@ -708,16 +708,25 @@
 
       <div class="panel">
         <div class="tabs" role="tablist" data-tabs="sift">
-          <button class="tab" role="tab" aria-selected="true" data-view="shot" data-t="tab.screen">Screen</button>
+          <button class="tab" role="tab" aria-selected="true" data-view="shot" data-t="tab.console">Console</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="brief" data-t="tab.brief">The brief</button>
           <button class="tab" role="tab" aria-selected="false" data-view="demo" data-t="tab.detector">Detector</button>
           <button class="tab" role="tab" aria-selected="false" data-view="code" data-t="tab.code">Code</button>
         </div>
 
         <div class="view" data-on="1" data-view="shot">
           <div class="frame">
-            <div class="frame__bar"><i></i><i></i><i></i><span>sift serve · dashboard</span></div>
-            <img src="media/sift-dashboard.webp" alt="Sift dashboard: services, templates and detected signals" loading="lazy" width="1280" height="1049" />
+            <div class="frame__bar"><i></i><i></i><i></i><span>sift serve · overview</span></div>
+            <img src="media/sift-dashboard.webp" alt="Sift overview: one open incident, log volume with the error spike in red, and the noisiest templates" loading="lazy" width="1280" height="889" />
           </div>
+        </div>
+
+        <div class="view" data-view="brief">
+          <div class="frame">
+            <div class="frame__bar"><i></i><i></i><i></i><span>sift · incident #1</span></div>
+            <img src="media/sift-brief.webp" alt="Sift incident brief: what happened, probable causes with confidence, next steps with commands, the signals behind it and the log evidence" loading="lazy" width="1280" height="1022" />
+          </div>
+          <p class="codemeta" style="margin-top:.5rem" data-t="sift.briefnote">Written by a playbook, not a model — the LLM is optional. Captured from a local run of the db-outage scenario.</p>
         </div>
 
         <div class="view" data-view="demo">
@@ -1140,6 +1149,8 @@ const T = {
     "st.build": "в разработке",
     "tab.screen": "Экран", "tab.demo": "Демо скоринга", "tab.code": "Код",
     "tab.retrieval": "Демо поиска", "tab.flow": "Схема", "tab.detector": "Детектор",
+    "tab.console": "Консоль", "tab.brief": "Разбор",
+    "sift.briefnote": "Разбор написан плейбуком, а не моделью — LLM здесь необязателен. Снято с локального прогона сценария db-outage.",
 
     "aipater.since": "с ноября 2026",
     "aipater.lede": "Сервис выкупа недвижимости с последующей рассрочкой. Клиент заполняет анкету, загружает документы и получает предварительный скоринг; сотрудники ведут заявку в CRM. Я принял MVP, написанный внешним разработчиком, и строю v2, пока этот MVP идёт в сторы.",
